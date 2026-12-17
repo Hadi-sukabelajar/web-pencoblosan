@@ -412,7 +412,6 @@ test('administrator dapat login dan menutup TPS', async (t) => {
     await dom.window.toggleVotingStatus();
     await waitFor(() => state.settings.isVotingOpen === false, 'TPS tertutup');
     assert.equal(document.getElementById('btnToggleVotingText').innerText, 'TPS: TUTUP');
-    assert.equal(document.getElementById('votingStatusPill').innerText, 'TPS TUTUP');
 });
 
 test('administrator dapat menambah paslon, mengimpor DPT, dan menyembunyikan hasil', async (t) => {
@@ -536,6 +535,32 @@ test('judul dan footer menampilkan nama pemilihan komandan', async (t) => {
     assert.match(document.title, /Pemilihan Komandan Staff Batalyon/);
     assert.match(document.querySelector('h1').textContent, /Pemilihan Komandan Staff Batalyon/);
     assert.match(document.querySelector('footer').textContent, /Komandan Staff Batalyon/);
+});
+
+test('tampilan awal menyembunyikan hasil dan akses admin', async (t) => {
+    const dom = createApp(createState());
+    t.after(() => cleanupApp(dom));
+    const { document } = dom.window;
+
+    assert.equal(document.getElementById('votingStatusPill').classList.contains('hidden'), true);
+    assert.equal(document.getElementById('btnClosedQuickCount').classList.contains('hidden'), true);
+    assert.equal(document.getElementById('btnReceiptQuickCount').classList.contains('hidden'), true);
+    assert.equal(document.getElementById('mobileNavAdmin').classList.contains('hidden'), true);
+    assert.equal(document.getElementById('loginCardVoteCount').classList.contains('hidden'), true);
+    assert.equal(document.querySelector('#voterLoginCard button[type="submit"]').textContent.trim(), 'Masuk');
+});
+
+test('akses admin dibuka lewat tujuh kali klik judul', async (t) => {
+    const dom = createApp(createState());
+    t.after(() => cleanupApp(dom));
+    const { document } = dom.window;
+    const title = document.getElementById('appTitle');
+
+    for (let i = 0; i < 6; i += 1) title.click();
+    assert.equal(document.getElementById('adminAuthModal').classList.contains('hidden'), true);
+
+    title.click();
+    assert.equal(document.getElementById('adminAuthModal').classList.contains('hidden'), false);
 });
 
 test('foto kandidat memakai placeholder lokal tanpa jaringan', async (t) => {

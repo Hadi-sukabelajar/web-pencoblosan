@@ -121,32 +121,16 @@
     <header class="bg-white/85 backdrop-blur-xl sticky top-0 z-40 border-b border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
             <div class="flex items-center space-x-3 min-w-0">
-                <div class="relative flex-shrink-0">
+                <div class="flex-shrink-0">
                     <div class="bg-brand-600 text-white p-2.5 sm:p-3 rounded-2xl shadow-lg shadow-brand-600/20">
                         <i class="fa-solid fa-check-to-slot text-xl sm:text-2xl"></i>
                     </div>
-                    <span id="headerStatusDot" class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-400 border-2 border-white rounded-full"></span>
                 </div>
                 <div class="min-w-0">
-                    <div class="flex items-center space-x-2 min-w-0">
-                        <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-slate-900 truncate">Pemilihan Komandan Staff Batalyon</h1>
-                        <span id="votingStatusPill" class="hidden sm:inline-flex text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex-shrink-0">TPS BUKA</span>
-                    </div>
-                    <p class="text-xs text-slate-500 hidden sm:block">Bilik Suara Digital · Satu NIT, Satu Suara</p>
+                    <h1 id="appTitle" class="text-sm sm:text-lg font-extrabold tracking-tight text-slate-900 truncate cursor-default select-none">Pemilihan Komandan Staff Batalyon</h1>
                 </div>
             </div>
-
-            <div class="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
-                <button onclick="openPublicQuickCount()" id="btnQuickCountHeader" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs sm:text-sm px-3 py-2.5 rounded-xl transition border border-emerald-200 flex items-center font-semibold">
-                    <i class="fa-solid fa-chart-column mr-1.5"></i> <span class="hidden md:inline">Live</span> Hasil
-                </button>
-                <span id="roleBadge" class="hidden lg:inline-flex items-center px-3 py-1.5 text-xs font-semibold rounded-xl bg-slate-100 border border-slate-200 text-slate-600">
-                    <i class="fa-solid fa-user-check mr-1.5 text-brand-600"></i> Mode Pemilih
-                </span>
-                <button onclick="toggleAdminAuthModal()" id="btnSwitchRole" class="bg-brand-600 hover:bg-brand-700 active:scale-95 text-white text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition duration-150 shadow-lg shadow-brand-600/20 flex items-center font-semibold">
-                    <i class="fa-solid fa-shield-halved mr-1.5"></i> <span id="btnSwitchRoleText">Admin</span>
-                </button>
-            </div>
+            <span id="votingStatusPill" class="hidden"></span>
         </div>
     </header>
 
@@ -162,13 +146,9 @@
                     <i class="fa-solid fa-door-closed"></i>
                 </div>
                 <div>
-                    <span class="px-3 py-1 bg-rose-100 text-rose-700 text-xs font-extrabold rounded-full uppercase">Sesi Pemilihan Ditutup</span>
-                    <h2 class="text-2xl font-extrabold text-slate-900 mt-3">Bilik Suara Sedang Ditutup</h2>
-                    <p class="text-slate-500 text-sm mt-2 leading-relaxed">Waktu pemungutan suara belum dibuka atau telah berakhir oleh Panitia Administrator.</p>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Bilik Suara Ditutup</h2>
                 </div>
-                <button onclick="openPublicQuickCount()" id="btnClosedQuickCount" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-2xl transition flex items-center justify-center">
-                    <i class="fa-solid fa-chart-pie mr-2 text-emerald-400"></i> Lihat Hasil Perolehan Suara
-                </button>
+                <span id="btnClosedQuickCount" class="hidden"></span>
             </div>
 
             <!-- Login Nama Taruna Card -->
@@ -176,23 +156,10 @@
                 <div class="glass-card rounded-3xl p-6 sm:p-8 soft-shadow border border-slate-200/80 text-center relative overflow-hidden">
                     <div class="absolute top-0 inset-x-0 h-1.5 bg-brand-600"></div>
 
-                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-700 bg-brand-50 border border-brand-100 px-3 py-1 rounded-full">
-                        <i class="fa-solid fa-shield-halved"></i> Pemilihan Komandan Staff Batalyon
-                    </span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mb-6">Bilik Suara Digital</h2>
 
-                    <div class="w-16 h-16 bg-brand-50 text-brand-600 rounded-2xl flex items-center justify-center mx-auto my-5 text-2xl border border-brand-100">
-                        <i class="fa-solid fa-id-card-clip"></i>
-                    </div>
-
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Bilik Suara Digital</h2>
-                    <p class="text-slate-500 text-xs sm:text-sm mt-1.5 mb-6 leading-relaxed">Masukkan <span class="font-bold text-slate-700">Nama Lengkap, Kelas, dan NIT</span> Anda untuk masuk dan menyalurkan hak suara.</p>
-                    
                     <form id="voterLoginForm" onsubmit="handleVoterLogin(event)" class="space-y-4">
                         <div class="text-left">
-                            <label class="flex items-center justify-between text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
-                                <span>Identitas Pemilih</span>
-                                <span class="text-brand-600 font-semibold normal-case"><i class="fa-solid fa-circle-check mr-1"></i>1 NIT = 1 Suara</span>
-                            </label>
                             <div class="space-y-2.5">
                                 <div class="relative">
                                     <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
@@ -218,22 +185,14 @@
                             </div>
                         </div>
 
-                        <p id="selfRegistrationHint" class="hidden text-[11px] text-slate-500 leading-relaxed bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-left">
-                            <i class="fa-solid fa-circle-info text-brand-500 mr-1"></i>
-                            NIT yang belum terdaftar akan otomatis masuk DPT karena pendaftaran mandiri sedang dibuka.
-                        </p>
+                        <p id="selfRegistrationHint" class="hidden"></p>
 
                         <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white font-bold py-4 rounded-2xl shadow-lg shadow-brand-600/20 transition duration-150 flex items-center justify-center text-base">
-                            <span>Masuk ke Bilik Suara</span>
+                            <span>Masuk</span>
                             <i class="fa-solid fa-arrow-right ml-2.5"></i>
                         </button>
                     </form>
-
-                    <!-- Mini Live Counter Footer -->
-                    <div class="mt-6 pt-5 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-500">
-                        <span class="flex items-center"><i class="fa-solid fa-lock text-emerald-600 mr-1.5"></i> Suara Anda Rahasia</span>
-                        <span class="font-semibold text-slate-700"><span id="loginCardVoteCount" class="text-brand-600 font-extrabold">0</span> Suara Masuk</span>
-                    </div>
+                    <span id="loginCardVoteCount" class="hidden">0</span>
                 </div>
             </div>
 
@@ -310,10 +269,8 @@
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-3">
-                    <button onclick="openPublicQuickCount()" id="btnReceiptQuickCount" class="w-full sm:w-1/2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold py-3.5 rounded-2xl transition text-sm">
-                        <i class="fa-solid fa-chart-simple mr-1.5"></i> Lihat Quick Count
-                    </button>
-                    <button onclick="logoutVoter()" class="w-full sm:w-1/2 bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-2xl transition text-sm shadow-lg">
+                    <span id="btnReceiptQuickCount" class="hidden"></span>
+                    <button onclick="logoutVoter()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-2xl transition text-sm shadow-lg">
                         <i class="fa-solid fa-arrow-right-from-bracket mr-1.5"></i> Selesai & Keluar
                     </button>
                 </div>
@@ -539,14 +496,7 @@
             <i class="fa-solid fa-check-to-slot text-lg mb-0.5"></i>
             <span>Bilik Suara</span>
         </button>
-        <button onclick="openPublicQuickCount()" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-emerald-600 font-bold text-[11px]">
-            <i class="fa-solid fa-chart-column text-lg mb-0.5"></i>
-            <span>Live Hasil</span>
-        </button>
-        <button onclick="handleMobileAdminNav()" id="mobileNavAdmin" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-slate-500 font-semibold text-[11px]">
-            <i class="fa-solid fa-shield-halved text-lg mb-0.5"></i>
-            <span>Admin</span>
-        </button>
+        <button onclick="handleMobileAdminNav()" id="mobileNavAdmin" class="hidden"></button>
     </nav>
 
     <!-- Footer -->
@@ -1073,16 +1023,6 @@
             document.getElementById('voterSection').classList.toggle('hidden', isAdmin);
             document.getElementById('adminSection').classList.toggle('hidden', !isAdmin);
 
-            const switchText = document.getElementById('btnSwitchRoleText');
-            if (switchText) switchText.innerText = isAdmin ? 'Keluar Admin' : 'Admin';
-
-            const badge = document.getElementById('roleBadge');
-            if (badge) {
-                badge.innerHTML = isAdmin
-                    ? '<i class="fa-solid fa-user-shield mr-1.5 text-emerald-400"></i> Mode Administrator'
-                    : '<i class="fa-solid fa-user-check mr-1.5 text-brand-400"></i> Mode Pemilih';
-            }
-
             updateMobileNavUI();
             applySettingsUI();
         }
@@ -1108,21 +1048,13 @@
 
         // ==================== SETTINGS UI ====================
         function applySettingsUI() {
-            const statusPill = document.getElementById('votingStatusPill');
-            const headerDot = document.getElementById('headerStatusDot');
             const btnToggleVoting = document.getElementById('btnToggleVoting');
             const btnToggleVotingText = document.getElementById('btnToggleVotingText');
 
             if (appSettings.isVotingOpen) {
-                statusPill.innerText = 'TPS BUKA';
-                statusPill.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
-                headerDot.className = 'absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-400 border-2 border-slate-950 rounded-full';
                 btnToggleVoting.className = 'flex-1 sm:flex-none bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm px-4 py-2.5 rounded-xl transition font-bold flex items-center justify-center';
                 btnToggleVotingText.innerText = 'TPS: BUKA';
             } else {
-                statusPill.innerText = 'TPS TUTUP';
-                statusPill.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200';
-                headerDot.className = 'absolute -top-1 -right-1 w-3.5 h-3.5 bg-rose-500 border-2 border-slate-950 rounded-full';
                 btnToggleVoting.className = 'flex-1 sm:flex-none bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm px-4 py-2.5 rounded-xl transition font-bold flex items-center justify-center';
                 btnToggleVotingText.innerText = 'TPS: TUTUP';
             }
@@ -1138,16 +1070,13 @@
                 }
             }
 
-            const btnHeaderQC = document.getElementById('btnQuickCountHeader');
             const btnTogglePub = document.getElementById('btnTogglePublicResult');
             const btnTogglePubText = document.getElementById('btnTogglePublicResultText');
 
             if (appSettings.allowPublicResults) {
-                btnHeaderQC.classList.remove('hidden');
                 btnTogglePub.className = 'flex-1 sm:flex-none bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm px-4 py-2.5 rounded-xl transition font-bold flex items-center justify-center';
                 btnTogglePubText.innerText = 'Hasil Publik: ON';
             } else {
-                btnHeaderQC.classList.toggle('hidden', currentRole !== 'admin');
                 btnTogglePub.className = 'flex-1 sm:flex-none bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 text-xs sm:text-sm px-4 py-2.5 rounded-xl transition font-bold flex items-center justify-center';
                 btnTogglePubText.innerText = 'Hasil Publik: OFF';
 
@@ -2620,6 +2549,16 @@
         }
 
         // ==================== EVENT GLOBAL ====================
+        let titleTaps = 0;
+        document.getElementById('appTitle').addEventListener('click', function () {
+            if (currentRole === 'admin') return;
+            titleTaps += 1;
+            if (titleTaps >= 7) {
+                titleTaps = 0;
+                toggleAdminAuthModal();
+            }
+        });
+
         document.getElementById('customConfirmYesBtn').addEventListener('click', async function () {
             if (this.disabled) return;
             const callback = pendingConfirmCallback;
