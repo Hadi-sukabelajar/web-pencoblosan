@@ -527,3 +527,48 @@ test('pendaftaran mandiri yang ditutup menolak NIT baru', async (t) => {
     assert.equal(state.voters.length, 3);
     assert.equal(document.getElementById('votingBooth').classList.contains('hidden'), true);
 });
+
+test('judul dan footer menampilkan nama pemilihan komandan', async (t) => {
+    const dom = createApp(createState());
+    t.after(() => cleanupApp(dom));
+    const { document } = dom.window;
+
+    assert.match(document.title, /Pemilihan Komandan Staff Batalyon/);
+    assert.match(document.querySelector('h1').textContent, /Pemilihan Komandan Staff Batalyon/);
+    assert.match(document.querySelector('footer').textContent, /Komandan Staff Batalyon/);
+});
+
+test('foto kandidat memakai placeholder lokal tanpa jaringan', async (t) => {
+    const state = createState();
+    state.candidates.forEach(candidate => { candidate.photo = ''; });
+    const dom = createApp(state);
+    t.after(() => cleanupApp(dom));
+
+    await waitFor(() => dom.window.document.querySelectorAll('#candidatesGrid article img').length === 2, 'kartu kandidat tampil');
+    const sources = [...dom.window.document.querySelectorAll('#candidatesGrid article img')].map(img => img.src);
+    assert.equal(sources.length, 2);
+    sources.forEach(src => assert.match(src, /^data:image\/svg\+xml/));
+});
+
+test('reset suara mewajibkan ketikan RESET', async (t) => {
+    const dom = createApp(createState());
+    t.after(() => cleanupApp(dom));
+    const { document } = dom.window;
+
+    dom.window.showCustomConfirm('Reset', 'Ketik RESET', () => {}, 'RESET');
+    const input = document.getElementById('customConfirmPhraseInput');
+    const button = document.getElementById('customConfirmYesBtn');
+    assert.equal(document.getElementById('customConfirmPhraseWrap').classList.contains('hidden'), false);
+    assert.equal(button.disabled, true);
+
+    input.value = 'HAPUS';
+    input.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+    assert.equal(button.disabled, true);
+
+    input.value = 'RESET';
+    input.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+    assert.equal(button.disabled, false);
+
+    dom.window.closeCustomConfirm();
+    assert.equal(document.getElementById('customConfirmModal').classList.contains('hidden'), true);
+});

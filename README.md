@@ -1,6 +1,8 @@
-# E-VOTE TARUNA
+# Pemilihan Komandan Staff Batalyon — Bilik Suara Digital
 
-Sistem pencoblosan digital untuk pemilihan taruna. Frontend statis dengan tampilan yang sama seperti versi sebelumnya, backend Vercel Serverless Functions, database dan penyimpanan foto di Supabase.
+Sistem pencoblosan digital untuk pemilihan Komandan Staff Batalyon. Frontend statis, backend Vercel Serverless Functions, database dan penyimpanan foto di Supabase.
+
+> Sebelum hari pemilihan: putar PIN admin, pastikan DPT final sudah diimpor, matikan pendaftaran mandiri, dan uji satu suara contoh lalu reset. Jangan simpan PIN/video provisioning di repository.
 
 - **Website:** <https://web-pencoblosan.vercel.app>
 - **Repository:** <https://github.com/Hadi-sukabelajar/web-pencoblosan>

@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#f8fafc">
     <meta name="robots" content="noindex, nofollow">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>E-VOTE TARUNA • Sistem Pencoblosan Digital</title>
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Pemilihan Komandan Staff Batalyon • Bilik Suara Digital</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
@@ -33,12 +33,12 @@
                             50: '#eff6ff',
                             100: '#dbeafe',
                             200: '#bfdbfe',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            800: '#1e40af',
-                            900: '#1e3a8a',
-                            950: '#0f172a',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            950: '#082f49',
                         }
                     },
                     animation: {
@@ -56,14 +56,20 @@
         }
     </script>
     <style>
-        .bg-grid-pattern {
-            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-            background-size: 24px 24px;
+        :root {
+            color-scheme: light;
+        }
+        body {
+            overscroll-behavior-y: contain;
+            background: radial-gradient(1200px 600px at 50% -10%, #e0f2fe 0%, #f8fafc 55%, #f1f5f9 100%);
         }
         .glass-card {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
+        }
+        .soft-shadow {
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -16px rgba(15, 23, 42, 0.18);
         }
         .custom-scrollbar::-webkit-scrollbar {
             width: 6px;
@@ -79,51 +85,65 @@
         * {
             -webkit-tap-highlight-color: transparent;
         }
-        body {
-            overscroll-behavior-y: contain;
+        button, input, textarea, select {
+            font: inherit;
+        }
+        button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+            outline: 2px solid #0284c7;
+            outline-offset: 2px;
         }
         .ballot-card {
-            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
         }
         .ballot-card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-3px);
+            border-color: #7dd3fc;
+            box-shadow: 0 18px 40px -20px rgba(2, 132, 199, 0.35);
         }
-        /* Stamp Effect */
         .stamp-badge {
-            transform: rotate(-12deg);
-            border: 3px double currentColor;
+            transform: rotate(-6deg);
+            border: 2px solid currentColor;
+            letter-spacing: 0.14em;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
         }
     </style>
 </head>
-<body class="bg-slate-100 bg-grid-pattern text-slate-800 font-sans min-h-screen flex flex-col justify-between selection:bg-brand-600 selection:text-white overflow-x-hidden pb-20 sm:pb-0">
+<body class="text-slate-800 font-sans min-h-screen flex flex-col justify-between selection:bg-brand-600 selection:text-white overflow-x-hidden pb-20 sm:pb-0">
 
     <!-- Navbar Header -->
-    <header class="bg-slate-950/95 backdrop-blur-md text-white shadow-xl sticky top-0 z-40 border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="relative">
-                    <div class="bg-gradient-to-tr from-brand-600 to-indigo-500 text-white p-2.5 sm:p-3 rounded-2xl shadow-lg shadow-brand-500/30">
+    <header class="bg-white/85 backdrop-blur-xl sticky top-0 z-40 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <div class="flex items-center space-x-3 min-w-0">
+                <div class="relative flex-shrink-0">
+                    <div class="bg-brand-600 text-white p-2.5 sm:p-3 rounded-2xl shadow-lg shadow-brand-600/20">
                         <i class="fa-solid fa-check-to-slot text-xl sm:text-2xl"></i>
                     </div>
-                    <span id="headerStatusDot" class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-400 border-2 border-slate-950 rounded-full"></span>
+                    <span id="headerStatusDot" class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-400 border-2 border-white rounded-full"></span>
                 </div>
-                <div>
-                    <div class="flex items-center space-x-2">
-                        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-300">E-VOTE TARUNA</h1>
-                        <span id="votingStatusPill" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">TPS BUKA</span>
+                <div class="min-w-0">
+                    <div class="flex items-center space-x-2 min-w-0">
+                        <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-slate-900 truncate">Pemilihan Komandan Staff Batalyon</h1>
+                        <span id="votingStatusPill" class="hidden sm:inline-flex text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex-shrink-0">TPS BUKA</span>
                     </div>
-                    <p class="text-xs text-slate-400 hidden sm:block">Sistem Pemilihan Umum Digital Terintegrasi</p>
+                    <p class="text-xs text-slate-500 hidden sm:block">Bilik Suara Digital · Satu NIT, Satu Suara</p>
                 </div>
             </div>
-            
-            <div class="flex items-center space-x-2 sm:space-x-3">
-                <button onclick="openPublicQuickCount()" id="btnQuickCountHeader" class="bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs sm:text-sm px-3 py-2 rounded-xl transition border border-emerald-500/30 flex items-center font-semibold">
+
+            <div class="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
+                <button onclick="openPublicQuickCount()" id="btnQuickCountHeader" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs sm:text-sm px-3 py-2.5 rounded-xl transition border border-emerald-200 flex items-center font-semibold">
                     <i class="fa-solid fa-chart-column mr-1.5"></i> <span class="hidden md:inline">Live</span> Hasil
                 </button>
-                <span id="roleBadge" class="hidden lg:inline-flex items-center px-3 py-1.5 text-xs font-semibold rounded-xl bg-white/5 border border-white/10 text-slate-300">
-                    <i class="fa-solid fa-user-check mr-1.5 text-brand-400"></i> Mode Pemilih
+                <span id="roleBadge" class="hidden lg:inline-flex items-center px-3 py-1.5 text-xs font-semibold rounded-xl bg-slate-100 border border-slate-200 text-slate-600">
+                    <i class="fa-solid fa-user-check mr-1.5 text-brand-600"></i> Mode Pemilih
                 </span>
-                <button onclick="toggleAdminAuthModal()" id="btnSwitchRole" class="bg-brand-600 hover:bg-brand-500 active:scale-95 text-white text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition duration-200 shadow-lg shadow-brand-600/25 flex items-center font-semibold">
+                <button onclick="toggleAdminAuthModal()" id="btnSwitchRole" class="bg-brand-600 hover:bg-brand-700 active:scale-95 text-white text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition duration-150 shadow-lg shadow-brand-600/20 flex items-center font-semibold">
                     <i class="fa-solid fa-shield-halved mr-1.5"></i> <span id="btnSwitchRoleText">Admin</span>
                 </button>
             </div>
@@ -153,14 +173,17 @@
 
             <!-- Login Nama Taruna Card -->
             <div id="voterLoginCard" class="max-w-md mx-auto">
-                <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl border border-white text-center relative overflow-hidden">
-                    <!-- Decorative Top Gradient -->
-                    <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-brand-600 via-indigo-500 to-emerald-500"></div>
-                    
-                    <div class="w-20 h-20 bg-gradient-to-br from-brand-50 to-indigo-100 text-brand-600 rounded-3xl flex items-center justify-center mx-auto mb-5 text-3xl shadow-inner border border-brand-200/50 animate-float">
+                <div class="glass-card rounded-3xl p-6 sm:p-8 soft-shadow border border-slate-200/80 text-center relative overflow-hidden">
+                    <div class="absolute top-0 inset-x-0 h-1.5 bg-brand-600"></div>
+
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-700 bg-brand-50 border border-brand-100 px-3 py-1 rounded-full">
+                        <i class="fa-solid fa-shield-halved"></i> Pemilihan Komandan Staff Batalyon
+                    </span>
+
+                    <div class="w-16 h-16 bg-brand-50 text-brand-600 rounded-2xl flex items-center justify-center mx-auto my-5 text-2xl border border-brand-100">
                         <i class="fa-solid fa-id-card-clip"></i>
                     </div>
-                    
+
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Bilik Suara Digital</h2>
                     <p class="text-slate-500 text-xs sm:text-sm mt-1.5 mb-6 leading-relaxed">Masukkan <span class="font-bold text-slate-700">Nama Lengkap, Kelas, dan NIT</span> Anda untuk masuk dan menyalurkan hak suara.</p>
                     
@@ -200,7 +223,7 @@
                             NIT yang belum terdaftar akan otomatis masuk DPT karena pendaftaran mandiri sedang dibuka.
                         </p>
 
-                        <button type="submit" class="w-full bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 active:scale-[0.98] text-white font-bold py-4 rounded-2xl shadow-xl shadow-brand-600/30 transition duration-200 flex items-center justify-center text-base">
+                        <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white font-bold py-4 rounded-2xl shadow-lg shadow-brand-600/20 transition duration-150 flex items-center justify-center text-base">
                             <span>Masuk ke Bilik Suara</span>
                             <i class="fa-solid fa-arrow-right ml-2.5"></i>
                         </button>
@@ -208,7 +231,7 @@
 
                     <!-- Mini Live Counter Footer -->
                     <div class="mt-6 pt-5 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-500">
-                        <span class="flex items-center"><i class="fa-solid fa-shield-halved text-emerald-500 mr-1.5"></i> Enkripsi Lokal Aman</span>
+                        <span class="flex items-center"><i class="fa-solid fa-lock text-emerald-600 mr-1.5"></i> Suara Anda Rahasia</span>
                         <span class="font-semibold text-slate-700"><span id="loginCardVoteCount" class="text-brand-600 font-extrabold">0</span> Suara Masuk</span>
                     </div>
                 </div>
@@ -217,22 +240,22 @@
             <!-- Bilik Suara / Candidate Selection (Hidden until logged in) -->
             <div id="votingBooth" class="hidden space-y-6">
                 <!-- Welcome Banner -->
-                <div class="bg-gradient-to-r from-slate-900 via-brand-900 to-indigo-950 rounded-3xl p-6 sm:p-8 text-white shadow-2xl border border-white/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                    <div class="space-y-1.5">
-                        <div class="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md text-brand-200 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider border border-white/10">
-                            <span class="w-2 h-2 bg-emerald-400 rounded-full animate-ping"></span>
+                <div class="bg-white rounded-3xl p-6 sm:p-7 soft-shadow border border-slate-200/80 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div class="space-y-1.5 min-w-0">
+                        <div class="inline-flex items-center space-x-2 bg-brand-50 text-brand-700 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider border border-brand-100">
+                            <span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
                             <span>Surat Suara Resmi</span>
                         </div>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Tentukan Pilihan Terbaik Anda</h2>
-                        <p class="text-slate-300 text-xs sm:text-sm">Klik <span class="text-white font-bold underline">Detail Visi Misi</span> untuk membaca program kerja, atau langsung tekan <span class="text-emerald-300 font-bold">Coblos</span>.</p>
+                        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">Tentukan Pilihan Terbaik Anda</h2>
+                        <p class="text-slate-500 text-xs sm:text-sm">Baca <span class="text-slate-700 font-bold">Detail Visi Misi</span>, lalu tekan <span class="text-brand-700 font-bold">Coblos</span> pada kandidat pilihan Anda.</p>
                     </div>
-                    <div class="bg-white/10 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-white/15 flex items-center justify-between md:justify-end space-x-4 w-full md:w-auto">
-                        <div>
-                            <div class="text-[11px] uppercase tracking-wider text-brand-200 font-semibold">Pemilih Aktif:</div>
-                            <div id="currentVoterDisplay" class="font-extrabold text-base sm:text-lg text-white">---</div>
-                            <div id="currentVoterMeta" class="text-[10px] text-brand-200 font-semibold tracking-wide">---</div>
+                    <div class="bg-slate-50 px-4 py-3 rounded-2xl border border-slate-200 flex items-center justify-between md:justify-end space-x-4 w-full md:w-auto">
+                        <div class="min-w-0">
+                            <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Pemilih Aktif</div>
+                            <div id="currentVoterDisplay" class="font-extrabold text-base sm:text-lg text-slate-900 truncate">---</div>
+                            <div id="currentVoterMeta" class="text-[11px] text-slate-500 font-semibold tracking-wide">---</div>
                         </div>
-                        <button onclick="cancelVotingSession()" title="Ganti Nama / Keluar" class="bg-white/10 hover:bg-rose-500/80 text-white p-2.5 rounded-xl transition text-xs">
+                        <button onclick="cancelVotingSession()" title="Ganti Nama / Keluar" class="bg-white hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-slate-200 p-2.5 rounded-xl transition text-xs flex-shrink-0">
                             <i class="fa-solid fa-right-from-bracket"></i>
                         </button>
                     </div>
@@ -245,10 +268,10 @@
             </div>
 
             <!-- Bukti Suara / Success Card -->
-            <div id="voteSuccessCard" class="hidden max-w-lg mx-auto bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-emerald-100 text-center space-y-6 relative overflow-hidden">
-                <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-emerald-400 to-teal-500"></div>
-                
-                <div class="w-20 h-20 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center mx-auto text-4xl shadow-inner border-4 border-emerald-100">
+            <div id="voteSuccessCard" class="hidden max-w-lg mx-auto bg-white rounded-3xl p-6 sm:p-8 soft-shadow border border-emerald-200 text-center space-y-6 relative overflow-hidden">
+                <div class="absolute top-0 inset-x-0 h-1.5 bg-emerald-500"></div>
+
+                <div class="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto text-3xl border border-emerald-100">
                     <i class="fa-solid fa-check"></i>
                 </div>
                 
@@ -379,12 +402,12 @@
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-white/10 pb-4">
                     <div>
                         <span class="bg-amber-500/20 text-amber-300 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider border border-amber-500/30">
-                            <i class="fa-solid fa-trophy mr-1"></i> Statistik Partisipasi Taruna
+                            <i class="fa-solid fa-trophy mr-1"></i> Statistik Partisipasi Pemilih
                         </span>
-                        <h3 class="text-lg sm:text-xl font-extrabold mt-1.5">Pencoblos Tercepat & Teraktif</h3>
+                        <h3 class="text-lg sm:text-xl font-extrabold mt-1.5">Pencoblos Tercepat</h3>
                     </div>
                     <div class="bg-white/10 px-3.5 py-1.5 rounded-xl text-xs text-slate-200 font-medium">
-                        Sudah Mencoblos: <span id="votedCountBadge" class="font-extrabold text-emerald-400 text-sm">0</span> Taruna
+                        Sudah Mencoblos: <span id="votedCountBadge" class="font-extrabold text-emerald-400 text-sm">0</span> Pemilih
                     </div>
                 </div>
 
@@ -529,8 +552,8 @@
     <!-- Footer -->
     <footer class="bg-white/80 backdrop-blur-sm border-t border-slate-200 py-5 mt-8">
         <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-400">
-            <span>&copy; 2026 E-Vote Taruna Indonesia. Sistem Pemilihan Digital.</span>
-            <span class="font-mono text-[11px] text-slate-400">v3.1 • Optimal Android & Desktop</span>
+            <span>&copy; 2026 Panitia Pemilihan Komandan Staff Batalyon.</span>
+            <span class="font-mono text-[11px] text-slate-400">Bilik Suara Digital · v3.1</span>
         </div>
     </footer>
 
@@ -545,8 +568,8 @@
                         <i class="fa-solid fa-chart-simple"></i>
                     </div>
                     <div>
-                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Live Quick Count</h3>
-                        <p class="text-xs text-slate-500">Perolehan suara sementara secara real-time</p>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Hasil Perolehan Suara</h3>
+                        <p class="text-xs text-slate-500">Rekap sementara Pemilihan Komandan Staff Batalyon</p>
                     </div>
                 </div>
                 <button onclick="closePublicQuickCount()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
@@ -612,6 +635,11 @@
             <div>
                 <h3 id="customConfirmTitle" class="text-lg font-extrabold text-slate-900">Konfirmasi Tindakan</h3>
                 <p id="customConfirmMessage" class="text-xs text-slate-500 mt-1.5 leading-relaxed">Apakah Anda yakin ingin melanjutkan?</p>
+            </div>
+            <div id="customConfirmPhraseWrap" class="hidden text-left">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Ketik kata konfirmasi</label>
+                <input type="text" id="customConfirmPhraseInput" oninput="syncConfirmPhrase()" autocomplete="off"
+                    class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:outline-none focus:border-rose-500 text-sm font-bold tracking-widest text-center uppercase">
             </div>
             <div class="flex space-x-3">
                 <button type="button" onclick="closeCustomConfirm()" class="w-1/2 bg-slate-100 hover:bg-slate-200 text-slate-700 py-3 rounded-xl text-sm font-bold">
@@ -721,7 +749,7 @@
                 <div class="space-y-2">
                     <label class="block text-xs font-bold text-slate-600 uppercase">Foto Kandidat (Upload HP/PC atau Link)</label>
                     <div class="flex items-center space-x-3">
-                        <img id="candPhotoPreview" src="https://placehold.co/200x200/e2e8f0/475569?text=Foto" class="w-16 h-16 rounded-2xl object-cover border border-slate-200 flex-shrink-0">
+                        <img id="candPhotoPreview" src="" alt="Pratinjau foto kandidat" class="w-16 h-16 rounded-2xl object-cover border border-slate-200 flex-shrink-0 bg-slate-100">
                         <div class="flex-grow space-y-1.5">
                             <label class="cursor-pointer inline-flex items-center px-3 py-2 bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold rounded-xl border border-brand-200 transition">
                                 <i class="fa-solid fa-camera mr-1.5"></i> Pilih Foto dari Galeri
@@ -806,7 +834,14 @@
     <script>
         // ==================== KONFIGURASI & STATE ====================
         const API = '/api';
-        const PLACEHOLDER_PHOTO = 'https://placehold.co/400x400/e2e8f0/475569?text=Foto';
+        const PLACEHOLDER_PHOTO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">'
+            + '<rect width="400" height="400" fill="#e2e8f0"/>'
+            + '<circle cx="200" cy="155" r="58" fill="#94a3b8"/>'
+            + '<path d="M90 360c0-66 49-110 110-110s110 44 110 110z" fill="#94a3b8"/>'
+            + '<text x="200" y="388" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#475569">FOTO KANDIDAT</text>'
+            + '</svg>'
+        );
 
         let candidates = [];
         let voters = [];
@@ -933,16 +968,40 @@
             }, 3200);
         }
 
-        function showCustomConfirm(title, message, onConfirm) {
+        function showCustomConfirm(title, message, onConfirm, confirmPhrase) {
             document.getElementById('customConfirmTitle').innerText = title;
             document.getElementById('customConfirmMessage').innerText = message;
             pendingConfirmCallback = onConfirm;
+
+            const phraseWrap = document.getElementById('customConfirmPhraseWrap');
+            const phraseInput = document.getElementById('customConfirmPhraseInput');
+            const yesBtn = document.getElementById('customConfirmYesBtn');
+            const needsPhrase = Boolean(confirmPhrase);
+
+            phraseWrap.classList.toggle('hidden', !needsPhrase);
+            phraseInput.value = '';
+            phraseInput.placeholder = confirmPhrase || '';
+            phraseInput.dataset.phrase = confirmPhrase || '';
+            yesBtn.disabled = needsPhrase;
+            yesBtn.classList.toggle('opacity-50', needsPhrase);
+            yesBtn.classList.toggle('cursor-not-allowed', needsPhrase);
+
             document.getElementById('customConfirmModal').classList.remove('hidden');
+            if (needsPhrase) setTimeout(() => phraseInput.focus(), 50);
         }
 
         function closeCustomConfirm() {
             pendingConfirmCallback = null;
             document.getElementById('customConfirmModal').classList.add('hidden');
+        }
+
+        function syncConfirmPhrase() {
+            const input = document.getElementById('customConfirmPhraseInput');
+            const yesBtn = document.getElementById('customConfirmYesBtn');
+            const matched = input.value.trim() === input.dataset.phrase;
+            yesBtn.disabled = !matched;
+            yesBtn.classList.toggle('opacity-50', !matched);
+            yesBtn.classList.toggle('cursor-not-allowed', !matched);
         }
 
         function setBusy(button, busy, text) {
@@ -1056,13 +1115,13 @@
 
             if (appSettings.isVotingOpen) {
                 statusPill.innerText = 'TPS BUKA';
-                statusPill.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+                statusPill.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
                 headerDot.className = 'absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-400 border-2 border-slate-950 rounded-full';
                 btnToggleVoting.className = 'flex-1 sm:flex-none bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm px-4 py-2.5 rounded-xl transition font-bold flex items-center justify-center';
                 btnToggleVotingText.innerText = 'TPS: BUKA';
             } else {
                 statusPill.innerText = 'TPS TUTUP';
-                statusPill.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30';
+                statusPill.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200';
                 headerDot.className = 'absolute -top-1 -right-1 w-3.5 h-3.5 bg-rose-500 border-2 border-slate-950 rounded-full';
                 btnToggleVoting.className = 'flex-1 sm:flex-none bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm px-4 py-2.5 rounded-xl transition font-bold flex items-center justify-center';
                 btnToggleVotingText.innerText = 'TPS: TUTUP';
@@ -2434,7 +2493,7 @@
 
             showCustomConfirm(
                 'Reset Seluruh Suara',
-                'Semua ' + stats.totalVotes + ' suara yang sudah masuk akan dihapus dan status DPT kembali menjadi belum mencoblos. Lanjutkan?',
+                'Semua ' + stats.totalVotes + ' suara yang sudah masuk akan dihapus dan status DPT kembali menjadi belum mencoblos. Ketik RESET untuk melanjutkan.',
                 async function () {
                     try {
                         await api('/admin/votes/reset', { method: 'POST' });
@@ -2443,7 +2502,8 @@
                     } catch (error) {
                         showApiError(error, 'Gagal mereset suara.');
                     }
-                }
+                },
+                'RESET'
             );
         }
 
@@ -2561,6 +2621,7 @@
 
         // ==================== EVENT GLOBAL ====================
         document.getElementById('customConfirmYesBtn').addEventListener('click', async function () {
+            if (this.disabled) return;
             const callback = pendingConfirmCallback;
             closeCustomConfirm();
             if (typeof callback === 'function') {
