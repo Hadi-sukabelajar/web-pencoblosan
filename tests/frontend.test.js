@@ -545,6 +545,8 @@ test('pilihan kelas dan NIT 6 angka tersedia di form', async (t) => {
     assert.equal(majors.length, 16);
     assert.equal(majors[0], 'APHP');
     assert.equal(majors[15], 'ULP');
+    const groups = [...document.querySelectorAll('#voterGroupInput option')].map(o => o.value).filter(Boolean);
+    assert.deepEqual(groups, ['A', 'B', 'C']);
 
     setClass(dom, 'XI', 'RPL', 'B');
     assert.equal(document.getElementById('voterClassInput').value, 'XI RPL B');
