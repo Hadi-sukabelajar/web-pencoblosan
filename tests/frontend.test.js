@@ -542,7 +542,7 @@ test('tampilan awal menyembunyikan hasil dan akses admin', async (t) => {
     t.after(() => cleanupApp(dom));
     const { document } = dom.window;
 
-    assert.equal(document.getElementById('votingStatusPill').classList.contains('hidden'), true);
+    assert.equal(document.getElementById('votingStatusPill').classList.contains('invisible'), true);
     assert.equal(document.getElementById('btnClosedQuickCount').classList.contains('hidden'), true);
     assert.equal(document.getElementById('btnReceiptQuickCount').classList.contains('hidden'), true);
     assert.equal(document.getElementById('mobileNavAdmin').classList.contains('hidden'), true);
