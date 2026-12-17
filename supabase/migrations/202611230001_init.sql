@@ -306,7 +306,7 @@ begin
     if v_class = '' or length(v_class) > 40 then
         raise exception 'INVALID_CLASS';
     end if;
-    if v_nit !~ '^[A-Z0-9._-]{4,20}$' then
+    if v_nit !~ '^[0-9]{6}$' then
         raise exception 'INVALID_NIT';
     end if;
 
@@ -424,11 +424,11 @@ begin
             continue;
         end if;
 
-        if v_nit !~ '^[A-Z0-9._-]{4,20}$' then
+        if v_nit !~ '^[0-9]{6}$' then
             v_invalid := v_invalid + 1;
             if jsonb_array_length(v_errors) < 50 then
                 v_errors := v_errors || jsonb_build_object(
-                    'row', v_index, 'nit', v_nit, 'message', 'NIT tidak valid (4–20 karakter huruf/angka/titik/strip).'
+                    'row', v_index, 'nit', v_nit, 'message', 'NIT tidak valid (harus 6 angka).'
                 );
             end if;
             continue;

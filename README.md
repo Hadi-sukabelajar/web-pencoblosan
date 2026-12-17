@@ -218,8 +218,8 @@ Contoh data impor:
 
 ```csv
 NAMA,KELAS,NIT
-TARUNA AHMAD RISKY,1A,NIT2026001
-TARUNA BUDI SANTOSO,1A,NIT2026002
+TARUNA AHMAD RISKY,X RPL A,100001
+TARUNA BUDI SANTOSO,X RPL A,100002
 ```
 
 NIT yang berawalan angka nol sebaiknya diformat sebagai teks di Excel agar nol tidak hilang.

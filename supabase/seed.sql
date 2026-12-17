@@ -35,9 +35,9 @@ where exists (select 1 from public.candidates c where c.id = mission.candidate_i
 
 insert into public.voters (name, class_name, nit)
 values
-    ('TARUNA AHMAD RISKY', '1A', 'NIT2026001'),
-    ('TARUNA BUDI SANTOSO', '1A', 'NIT2026002'),
-    ('TARUNA CITRA DEWI', '1B', 'NIT2026003'),
-    ('TARUNA DENI KURNIAWAN', '1B', 'NIT2026004'),
-    ('TARUNA EKA PUTRA', '1C', 'NIT2026005')
+    ('TARUNA AHMAD RISKY', 'X RPL A', '100001'),
+    ('TARUNA BUDI SANTOSO', 'X RPL A', '100002'),
+    ('TARUNA CITRA DEWI', 'X RPL B', '100003'),
+    ('TARUNA DENI KURNIAWAN', 'XI RPL A', '100004'),
+    ('TARUNA EKA PUTRA', 'XI RPL B', '100005')
 on conflict (nit) do nothing;

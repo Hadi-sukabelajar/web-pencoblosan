@@ -163,19 +163,36 @@
                                     <input type="text" id="voterTokenInput" required autocomplete="name" placeholder="Nama Lengkap Taruna"
                                         class="w-full pl-11 pr-4 py-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 font-bold text-sm sm:text-base text-slate-800 uppercase transition">
                                 </div>
-                                <div class="relative">
-                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
-                                        <i class="fa-solid fa-school"></i>
-                                    </span>
-                                    <input type="text" id="voterClassInput" required autocomplete="off" placeholder="Kelas (contoh: 1A)"
-                                        class="w-full pl-11 pr-4 py-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 font-bold text-sm sm:text-base text-slate-800 uppercase transition">
+                                <div class="grid grid-cols-3 gap-2">
+                                    <select id="voterGradeInput" required onchange="syncVoterClass()"
+                                        class="w-full px-3 py-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 font-bold text-sm text-slate-800 transition">
+                                        <option value="">Tingkat</option>
+                                        <option value="X">X</option>
+                                        <option value="XI">XI</option>
+                                        <option value="XII">XII</option>
+                                    </select>
+                                    <select id="voterMajorInput" required onchange="syncVoterClass()"
+                                        class="w-full px-3 py-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 font-bold text-sm text-slate-800 transition">
+                                        <option value="">Jurusan</option>
+                                    </select>
+                                    <select id="voterGroupInput" required onchange="syncVoterClass()"
+                                        class="w-full px-3 py-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 font-bold text-sm text-slate-800 transition">
+                                        <option value="">Kelas</option>
+                                        <option value="A">A</option>
+                                        <option value="B">B</option>
+                                        <option value="C">C</option>
+                                        <option value="D">D</option>
+                                        <option value="E">E</option>
+                                        <option value="F">F</option>
+                                    </select>
                                 </div>
+                                <input type="hidden" id="voterClassInput" value="">
                                 <div class="relative">
                                     <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
                                         <i class="fa-solid fa-hashtag"></i>
                                     </span>
-                                    <input type="text" id="voterNitInput" required autocomplete="off" placeholder="NIT (4–20 karakter)"
-                                        class="w-full pl-11 pr-4 py-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 font-bold text-sm sm:text-base text-slate-800 uppercase transition">
+                                    <input type="text" id="voterNitInput" required inputmode="numeric" autocomplete="off" maxlength="6" placeholder="NIT (6 angka)"
+                                        class="w-full pl-11 pr-4 py-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 font-bold text-sm sm:text-base text-slate-800 tracking-widest transition">
                                 </div>
                             </div>
                         </div>
@@ -738,7 +755,7 @@
                 <p class="font-bold text-slate-700"><i class="fa-solid fa-circle-info text-brand-500 mr-1"></i> Petunjuk singkat</p>
                 <p>Tempel data dari Excel/Spreadsheet atau pilih file <code class="bg-white px-1 rounded border border-slate-200">.csv</code> / <code class="bg-white px-1 rounded border border-slate-200">.txt</code>.</p>
                 <p>Pemisah koma, titik koma, atau tab didukung. Baris judul akan dilewati otomatis.</p>
-                <p>NIT harus 4–20 karakter huruf/angka/titik/strip/titik bawah. NIT yang sudah mencoblos tidak akan diubah.</p>
+                <p>NIT wajib 6 angka. NIT yang sudah mencoblos tidak akan diubah.</p>
             </div>
 
             <form onsubmit="handleImportVoters(event)" class="space-y-4">
@@ -749,7 +766,7 @@
 
                 <div>
                     <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Atau Tempel Data</label>
-                    <textarea id="importVoterText" rows="8" oninput="updateImportPreview()" placeholder="NAMA,KELAS,NIT&#10;TARUNA AHMAD RISKY,1A,NIT2026001&#10;TARUNA BUDI SANTOSO,1A,NIT2026002" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-500 text-xs font-mono"></textarea>
+                    <textarea id="importVoterText" rows="8" oninput="updateImportPreview()" placeholder="NAMA,KELAS,NIT&#10;TARUNA AHMAD RISKY,X RPL A,100001&#10;TARUNA BUDI SANTOSO,X RPL A,100002" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-500 text-xs font-mono"></textarea>
                 </div>
 
                 <div id="importVoterPreview" class="text-xs rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-slate-600">
@@ -986,7 +1003,15 @@
             return String(value || '').trim().toUpperCase();
         }
 
-        const NIT_PATTERN = /^[A-Z0-9._-]{4,20}$/;
+        const NIT_PATTERN = /^[0-9]{6}$/;
+        const MAJORS = ['APHP', 'APAT', 'ATPH', 'ATU', 'DPB', 'KUL', 'NKN', 'NKPI', 'RPL', 'TAB', 'TITL', 'TLOG', 'TPM', 'TSM', 'TKN', 'ULP'];
+
+        function syncVoterClass() {
+            const grade = document.getElementById('voterGradeInput').value;
+            const major = document.getElementById('voterMajorInput').value;
+            const group = document.getElementById('voterGroupInput').value;
+            document.getElementById('voterClassInput').value = grade && major && group ? `${grade} ${major} ${group}` : '';
+        }
 
         function formatDateTime(value) {
             const date = new Date(value);
@@ -1146,6 +1171,14 @@
         }
 
         async function initApp() {
+            const majorSelect = document.getElementById('voterMajorInput');
+            MAJORS.forEach(major => {
+                const option = document.createElement('option');
+                option.value = major;
+                option.textContent = major;
+                majorSelect.appendChild(option);
+            });
+
             try {
                 const [statusPayload, candidatePayload, session] = await Promise.all([
                     api('/status'),
@@ -1228,7 +1261,10 @@
             document.getElementById('votingBooth').classList.add('hidden');
             document.getElementById('voteSuccessCard').classList.add('hidden');
             document.getElementById('voterTokenInput').value = '';
-            document.getElementById('voterClassInput').value = '';
+            ['voterGradeInput', 'voterMajorInput', 'voterGroupInput'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
+            syncVoterClass();
             document.getElementById('voterNitInput').value = '';
             document.getElementById('currentVoterMeta').innerText = '---';
             document.getElementById('receiptVoterId').innerText = '---';
@@ -1313,7 +1349,7 @@
                 return;
             }
             if (!NIT_PATTERN.test(nit)) {
-                showToast('NIT harus 4–20 karakter huruf, angka, titik, garis bawah, atau strip.', 'error');
+                showToast('NIT harus tepat 6 angka.', 'error');
                 nitInput.focus();
                 return;
             }
@@ -2544,6 +2580,10 @@
         }
 
         // ==================== EVENT GLOBAL ====================
+        document.getElementById('voterNitInput').addEventListener('input', function () {
+            this.value = this.value.replace(/\D/g, '').slice(0, 6);
+        });
+
         let titleTaps = 0;
         document.getElementById('appTitle').addEventListener('click', function () {
             if (currentRole === 'admin') return;
