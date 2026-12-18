@@ -598,6 +598,7 @@ test('layout tablet punya state sendiri dan tidak scroll samping', () => {
     assert.match(css, /@media \(min-width: 640px\) and \(max-width: 1023px\)/);
     assert.match(css, /html\s*\{[^}]*overflow-x: clip/);
     assert.doesNotMatch(html, /<body[^>]*\boverflow-x-hidden\b/);
+    assert.match(css, /#tpsClosedBanner:not\(\.hidden\)\s*\{[^}]*display: flex/);
     assert.match(css, /img, canvas, table\s*\{[^}]*max-width: 100%/);
     assert.match(css, /#candidatesGrid article \.grid-cols-2\s*\{[^}]*grid-template-columns: 1fr/);
     assert.match(css, /#appTitle\s*\{[^}]*white-space: normal[^}]*overflow: visible/);

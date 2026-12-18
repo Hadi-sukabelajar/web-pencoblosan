@@ -112,7 +112,7 @@
         .site-title {
             text-wrap: balance;
         }
-        #tpsClosedBanner {
+        #tpsClosedBanner:not(.hidden) {
             display: flex;
             align-items: center;
             gap: 1.25rem;
@@ -263,7 +263,7 @@
         <section id="voterSection" class="space-y-6">
             
             <!-- Closed TPS Banner (Shown when Admin closes voting) -->
-            <div id="tpsClosedBanner" class="closed-banner hidden max-w-lg mx-auto bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-rose-100">
+            <div id="tpsClosedBanner" class="hidden max-w-lg mx-auto bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-rose-100">
                 <div class="closed-icon w-16 h-16 bg-rose-50 text-rose-500 rounded-2xl flex items-center justify-center text-3xl shadow-inner flex-shrink-0">
                     <i class="fa-solid fa-door-closed"></i>
                 </div>
