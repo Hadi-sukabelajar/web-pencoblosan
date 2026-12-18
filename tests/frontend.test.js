@@ -593,6 +593,14 @@ test('akses admin dibuka lewat tujuh kali klik judul', async (t) => {
     assert.equal(document.getElementById('adminAuthModal').classList.contains('hidden'), false);
 });
 
+test('layout tablet punya state sendiri dan tidak scroll samping', () => {
+    const css = html.match(/<style>([\s\S]*?)<\/style>/)[1];
+    assert.match(css, /@media \(min-width: 640px\) and \(max-width: 1023px\)/);
+    assert.match(css, /html\s*\{[^}]*overflow-x: clip/);
+    assert.match(css, /img, canvas, table\s*\{[^}]*max-width: 100%/);
+    assert.match(css, /#candidatesGrid article \.grid-cols-2\s*\{[^}]*grid-template-columns: 1fr/);
+});
+
 test('foto kandidat memakai placeholder lokal tanpa jaringan', async (t) => {
     const state = createState();
     state.candidates.forEach(candidate => { candidate.photo = ''; });

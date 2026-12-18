@@ -86,6 +86,15 @@
         * {
             -webkit-tap-highlight-color: transparent;
         }
+        html {
+            overflow-x: clip;
+        }
+        img, canvas, table {
+            max-width: 100%;
+        }
+        #candidatesGrid > *, #adminCandidatesList > * {
+            min-width: 0;
+        }
         button, input, textarea, select {
             font: inherit;
         }
@@ -105,6 +114,29 @@
             transform: rotate(-6deg);
             border: 2px solid currentColor;
             letter-spacing: 0.14em;
+        }
+        /* Tablet: 640-1023px is its own layout, not stretched phone or crammed desktop. */
+        @media (min-width: 640px) and (max-width: 1023px) {
+            #appTitle {
+                font-size: clamp(1rem, 2.2vw, 1.25rem);
+                line-height: 1.2;
+                white-space: normal;
+            }
+            #candidatesGrid article .h-52 {
+                height: 12rem;
+            }
+            #candidatesGrid article .grid-cols-2 {
+                grid-template-columns: 1fr;
+            }
+            #adminCandidatesList .flex.gap-2 {
+                flex-wrap: wrap;
+            }
+            #adminCandidatesList .flex.gap-2 > button {
+                flex: 1 1 100%;
+            }
+            #adminSection .grid > *, #votingBooth .grid > * {
+                min-width: 0;
+            }
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
