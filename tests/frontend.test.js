@@ -601,6 +601,9 @@ test('layout tablet punya state sendiri dan tidak scroll samping', () => {
     assert.match(css, /#candidatesGrid article \.grid-cols-2\s*\{[^}]*grid-template-columns: 1fr/);
     assert.match(css, /#appTitle\s*\{[^}]*white-space: normal[^}]*overflow: visible/);
     assert.doesNotMatch(html, /id="appTitle"[^>]*\btruncate\b/);
+    assert.match(css, /\.login-fields\s*\{[^}]*grid-template-columns: minmax\(0, 1\.2fr\) minmax\(0, 0\.8fr\)/);
+    assert.match(css, /\.field-control\s*\{[^}]*min-height: 3\.5rem/);
+    assert.match(html, /id="voterLoginCard"[^>]*md:max-w-2xl/);
 });
 
 test('foto kandidat memakai placeholder lokal tanpa jaringan', async (t) => {
