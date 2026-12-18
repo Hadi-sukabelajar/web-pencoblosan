@@ -27,7 +27,13 @@ const MIME = {
 };
 
 // Hanya file dari folder public yang boleh disajikan saat development.
-const STATIC_FILES = new Set(['/index.html', '/favicon.ico', '/robots.txt']);
+const STATIC_FILES = new Set([
+    '/index.html',
+    '/styles.css',
+    '/logo-smkn2subang.jpg',
+    '/favicon.ico',
+    '/robots.txt'
+]);
 
 function send(res, status, body, contentType = 'text/plain; charset=utf-8') {
     res.statusCode = status;

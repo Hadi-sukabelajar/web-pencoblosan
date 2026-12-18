@@ -1,0 +1,248 @@
+:root {
+    --teal: #1597b5;
+    --teal-dark: #0b5c6e;
+    --bg: linear-gradient(180deg, #fffdf7 0%, #f7fafc 55%, #eef4f7 100%);
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --line: #dbe4e9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', 'Outfit', 'Poppins', system-ui, -apple-system, sans-serif;
+}
+
+.hidden {
+    display: none !important;
+}
+
+header > .header-inner {
+    min-height: 70px;
+    display: grid;
+    grid-template-columns: 50px minmax(0, 1fr) 50px;
+    align-items: center;
+    gap: 12px;
+    background: #fcfbf7;
+    border-bottom: 1px solid #e8edf0;
+}
+
+header .site-logo {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+#appTitle {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: center;
+    color: #0f2731;
+}
+
+#voterLoginCard {
+    max-width: 700px;
+    margin: 60px auto 0;
+}
+
+#voterLoginCard .glass-card {
+    position: relative;
+    overflow: hidden;
+    padding: 40px;
+    background: var(--card);
+    border: 1px solid #e8eef1;
+    border-radius: 24px;
+    box-shadow: 0 18px 45px -24px rgba(15, 23, 42, 0.28);
+    text-align: center;
+}
+
+#voterLoginCard .glass-card > .absolute {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 6px;
+    background: var(--teal-dark);
+}
+
+#voterLoginCard h2 {
+    margin: 0 0 28px;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #0f2731;
+}
+
+#voterLoginForm {
+    display: grid;
+    gap: 16px;
+    text-align: left;
+}
+
+#voterLoginForm > div {
+    min-width: 0;
+}
+
+#voterLoginForm .login-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 16px;
+}
+
+#voterLoginForm .login-name {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+#voterLoginForm .login-nit {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+#voterLoginForm .login-identifiers {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#voterLoginForm .login-fields > input[type='hidden'] {
+    display: none;
+}
+
+#voterLoginForm .field-control {
+    width: 100%;
+    height: 56px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: linear-gradient(180deg, #ffffff 0%, #f7fafb 100%);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 56px;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+#voterLoginForm .login-name .field-control,
+#voterLoginForm .login-nit .field-control {
+    padding-left: 48px;
+}
+
+#voterLoginForm .field-control::placeholder {
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+#voterLoginForm .field-control:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 4px rgba(21, 151, 181, 0.14);
+}
+
+#voterLoginForm select.field-control {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 42px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+#voterLoginForm .field-icon {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    width: 48px;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+#voterLoginForm .login-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 56px;
+    border: 0;
+    border-radius: 30px;
+    background: var(--teal);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 12px 24px -14px rgba(21, 151, 181, 0.85);
+    transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+#voterLoginForm .login-submit:hover {
+    background: var(--teal-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 28px -14px rgba(11, 92, 110, 0.8);
+}
+
+#selfRegistrationHint {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+
+footer {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+@media (max-width: 639px) {
+    #voterLoginCard {
+        margin-top: 32px;
+    }
+
+    #voterLoginCard .glass-card {
+        padding: 24px;
+    }
+
+    #voterLoginCard h2 {
+        font-size: 24px;
+    }
+
+    #voterLoginForm .login-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #voterLoginForm .login-name,
+    #voterLoginForm .login-nit,
+    #voterLoginForm .login-identifiers {
+        grid-column: 1;
+        grid-row: auto;
+    }
+}
+
+@media (max-width: 420px) {
+    #voterLoginForm .login-identifiers {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

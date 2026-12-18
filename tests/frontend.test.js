@@ -608,6 +608,16 @@ test('layout tablet punya state sendiri dan tidak scroll samping', () => {
     assert.match(html, /id="voterLoginCard"[^>]*md:max-w-2xl/);
 });
 
+test('stylesheet lokal memuat desain kartu login tanpa bergantung CDN', () => {
+    assert.match(html, /<link rel="stylesheet" href="\/styles\.css">/);
+    const css = readFileSync(new URL('../public/styles.css', import.meta.url), 'utf8');
+    assert.match(css, /--teal:\s*#1597b5/);
+    assert.match(css, /--teal-dark:\s*#0b5c6e/);
+    assert.match(css, /#voterLoginCard\s*\{[^}]*max-width:\s*700px/);
+    assert.match(css, /appearance:\s*none/);
+    assert.match(css, /\.hidden\s*\{\s*display:\s*none\s*!important/);
+});
+
 test('foto kandidat memakai placeholder lokal tanpa jaringan', async (t) => {
     const state = createState();
     state.candidates.forEach(candidate => { candidate.photo = ''; });
