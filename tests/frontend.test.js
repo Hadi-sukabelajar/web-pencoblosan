@@ -599,6 +599,8 @@ test('layout tablet punya state sendiri dan tidak scroll samping', () => {
     assert.match(css, /html\s*\{[^}]*overflow-x: clip/);
     assert.match(css, /img, canvas, table\s*\{[^}]*max-width: 100%/);
     assert.match(css, /#candidatesGrid article \.grid-cols-2\s*\{[^}]*grid-template-columns: 1fr/);
+    assert.match(css, /#appTitle\s*\{[^}]*white-space: normal[^}]*overflow: visible/);
+    assert.doesNotMatch(html, /id="appTitle"[^>]*\btruncate\b/);
 });
 
 test('foto kandidat memakai placeholder lokal tanpa jaringan', async (t) => {

@@ -121,6 +121,8 @@
                 font-size: clamp(1rem, 2.2vw, 1.25rem);
                 line-height: 1.2;
                 white-space: normal;
+                overflow: visible;
+                text-overflow: clip;
             }
             #candidatesGrid article .h-52 {
                 height: 12rem;
@@ -152,12 +154,12 @@
 
     <!-- Navbar Header -->
     <header class="bg-white/85 backdrop-blur-xl sticky top-0 z-40 border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 grid grid-cols-[auto_1fr_auto] items-center gap-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[4rem] sm:min-h-[5rem] py-2 grid grid-cols-[3rem_minmax(0,1fr)_3rem] sm:grid-cols-[3.5rem_minmax(0,1fr)_3.5rem] items-center gap-3">
             <div class="flex-shrink-0">
                 <img src="/logo-smkn2subang.jpg" alt="Logo SMKN 2 Subang" class="w-12 h-12 sm:w-14 sm:h-14 rounded-lg object-contain bg-white ring-1 ring-slate-200 shadow-sm">
             </div>
-            <h1 id="appTitle" class="text-sm sm:text-lg font-extrabold tracking-tight text-slate-900 text-center truncate cursor-default select-none">Pemilihan Komandan Staff Batalyon</h1>
-            <span id="votingStatusPill" class="invisible w-12 sm:w-14"></span>
+            <h1 id="appTitle" class="text-sm sm:text-lg font-extrabold tracking-tight text-slate-900 text-center leading-tight cursor-default select-none">Pemilihan Komandan Staff Batalyon</h1>
+            <span id="votingStatusPill" class="invisible w-12 sm:w-14" aria-hidden="true"></span>
         </div>
     </header>
 
