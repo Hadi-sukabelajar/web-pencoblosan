@@ -608,6 +608,13 @@ test('layout tablet punya state sendiri dan tidak scroll samping', () => {
     assert.match(html, /id="voterLoginCard"[^>]*md:max-w-2xl/);
 });
 
+test('pilihan jurusan tersedia langsung di HTML tanpa menunggu JS', () => {
+    const dom = new JSDOM(html);
+    const options = [...dom.window.document.querySelectorAll('#voterMajorInput option')].map(option => option.value).filter(Boolean);
+    assert.equal(options.length, 16);
+    assert.deepEqual(options, ['APHP', 'APAT', 'ATPH', 'ATU', 'DPB', 'KUL', 'NKN', 'NKPI', 'RPL', 'TAB', 'TITL', 'TLOG', 'TPM', 'TSM', 'TKN', 'ULP']);
+});
+
 test('stylesheet lokal memuat desain kartu login tanpa bergantung CDN', () => {
     assert.match(html, /<link rel="stylesheet" href="\/styles\.css">/);
     const css = readFileSync(new URL('../public/styles.css', import.meta.url), 'utf8');

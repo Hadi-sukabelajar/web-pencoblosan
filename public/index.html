@@ -300,6 +300,22 @@
                                     <select id="voterMajorInput" required onchange="syncVoterClass()"
                                         class="field-control w-full px-3 py-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 font-bold text-sm text-slate-800 transition">
                                         <option value="">Jurusan</option>
+                                        <option value="APHP">APHP</option>
+                                        <option value="APAT">APAT</option>
+                                        <option value="ATPH">ATPH</option>
+                                        <option value="ATU">ATU</option>
+                                        <option value="DPB">DPB</option>
+                                        <option value="KUL">KUL</option>
+                                        <option value="NKN">NKN</option>
+                                        <option value="NKPI">NKPI</option>
+                                        <option value="RPL">RPL</option>
+                                        <option value="TAB">TAB</option>
+                                        <option value="TITL">TITL</option>
+                                        <option value="TLOG">TLOG</option>
+                                        <option value="TPM">TPM</option>
+                                        <option value="TSM">TSM</option>
+                                        <option value="TKN">TKN</option>
+                                        <option value="ULP">ULP</option>
                                     </select>
                                     <select id="voterGroupInput" required onchange="syncVoterClass()"
                                         class="field-control w-full px-3 py-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 font-bold text-sm text-slate-800 transition">
@@ -1296,12 +1312,14 @@
 
         async function initApp() {
             const majorSelect = document.getElementById('voterMajorInput');
-            MAJORS.forEach(major => {
-                const option = document.createElement('option');
-                option.value = major;
-                option.textContent = major;
-                majorSelect.appendChild(option);
-            });
+            if (!majorSelect.querySelector('option[value="APHP"]')) {
+                MAJORS.forEach(major => {
+                    const option = document.createElement('option');
+                    option.value = major;
+                    option.textContent = major;
+                    majorSelect.appendChild(option);
+                });
+            }
 
             try {
                 const [statusPayload, candidatePayload, session] = await Promise.all([
