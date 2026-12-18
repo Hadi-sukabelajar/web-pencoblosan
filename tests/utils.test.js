@@ -21,11 +21,11 @@ test('normalizeName merapikan spasi dan kapitalisasi', () => {
 
 test('normalizeClassName dan normalizeNit menyeragamkan input', () => {
     assert.equal(normalizeClassName('  xii   ipa 2 '), 'XII IPA 2');
-    assert.equal(normalizeNit(' 123456 '), '123456');
-    assert.equal(NIT_PATTERN.test('123456'), true);
-    assert.equal(NIT_PATTERN.test('AB1234'), false);
-    assert.equal(NIT_PATTERN.test('12345'), false);
-    assert.equal(NIT_PATTERN.test('1234567'), false);
+    assert.equal(normalizeNit(' 1234567 '), '1234567');
+    assert.equal(NIT_PATTERN.test('1234567'), true);
+    assert.equal(NIT_PATTERN.test('AB12345'), false);
+    assert.equal(NIT_PATTERN.test('123456'), false);
+    assert.equal(NIT_PATTERN.test('12345678'), false);
 });
 
 test('mapDbError mengenali kode identitas pemilih', () => {

@@ -49,9 +49,9 @@ function createState() {
             }
         ],
         voters: [
-            { id: 'v1', name: 'TARUNA BUDI SANTOSO', className: 'X RPL A', nit: '123456', votedAt: null },
-            { id: 'v2', name: 'TARUNA CITRA DEWI', className: 'X RPL B', nit: '123457', votedAt: '2026-11-23T03:00:00.000Z' },
-            { id: 'v3', name: 'TARUNA DENI KURNIAWAN', className: 'XI RPL A', nit: '123458', votedAt: null }
+            { id: 'v1', name: 'TARUNA BUDI SANTOSO', className: 'X RPL A', nit: '1234567', votedAt: null },
+            { id: 'v2', name: 'TARUNA CITRA DEWI', className: 'X RPL B', nit: '1234568', votedAt: '2026-11-23T03:00:00.000Z' },
+            { id: 'v3', name: 'TARUNA DENI KURNIAWAN', className: 'XI RPL A', nit: '1234569', votedAt: null }
         ]
     };
 }
@@ -114,7 +114,7 @@ function createFetchMock(state) {
             if (!state.settings.isVotingOpen) {
                 return json({ error: 'VOTING_CLOSED', message: 'Bilik suara sedang ditutup oleh Panitia.' }, 403);
             }
-            if (!/^[0-9]{6}$/.test(nit)) {
+            if (!/^[0-9]{7}$/.test(nit)) {
                 return json({ error: 'INVALID_NIT', message: 'NIT tidak valid.' }, 400);
             }
 
@@ -342,7 +342,7 @@ test('pemilih dapat login, memilih kandidat, dan menerima bukti suara', async (t
 
     document.getElementById('voterTokenInput').value = 'taruna budi santoso';
     setClass(dom, 'X', 'RPL', 'A');
-    document.getElementById('voterNitInput').value = '123456';
+    document.getElementById('voterNitInput').value = '1234567';
     document.getElementById('voterLoginForm').dispatchEvent(
         new dom.window.Event('submit', { bubbles: true, cancelable: true })
     );
@@ -444,7 +444,7 @@ test('administrator dapat menambah paslon, mengimpor DPT, dan menyembunyikan has
     assert.equal(document.getElementById('candidateModal').classList.contains('hidden'), true);
 
     dom.window.openImportVotersModal();
-    document.getElementById('importVoterText').value = 'NAMA,KELAS,NIT\nTARUNA FAJAR,XI RPL A,123459';
+    document.getElementById('importVoterText').value = 'NAMA,KELAS,NIT\nTARUNA FAJAR,XI RPL A,1234570';
     dom.window.updateImportPreview();
     assert.match(document.getElementById('importVoterPreview').innerText, /1 baris siap diimpor/);
     document.querySelector('#importVotersModal form').dispatchEvent(
@@ -454,7 +454,7 @@ test('administrator dapat menambah paslon, mengimpor DPT, dan menyembunyikan has
     await waitFor(() => state.voters.length === 4, 'pemilih baru tersimpan');
     assert.equal(state.voters[3].name, 'TARUNA FAJAR');
     assert.equal(state.voters[3].className, 'XI RPL A');
-    assert.equal(state.voters[3].nit, '123459');
+    assert.equal(state.voters[3].nit, '1234570');
     assert.equal(state.settings.allowSelfRegistration, false);
 
     await dom.window.togglePublicResults();
@@ -472,14 +472,14 @@ test('pemilih baru otomatis terdaftar saat pendaftaran mandiri aktif', async (t)
 
     document.getElementById('voterTokenInput').value = 'taruna fajar';
     setClass(dom, 'XI', 'RPL', 'A');
-    document.getElementById('voterNitInput').value = '123459';
+    document.getElementById('voterNitInput').value = '1234570';
     document.getElementById('voterLoginForm').dispatchEvent(
         new dom.window.Event('submit', { bubbles: true, cancelable: true })
     );
 
     await waitFor(() => !document.getElementById('votingBooth').classList.contains('hidden'), 'bilik suara terbuka');
     assert.equal(state.voters.length, 4);
-    assert.equal(state.voters[3].nit, '123459');
+    assert.equal(state.voters[3].nit, '1234570');
 });
 
 test('identitas yang tidak cocok dengan NIT ditolak', async (t) => {
@@ -492,7 +492,7 @@ test('identitas yang tidak cocok dengan NIT ditolak', async (t) => {
 
     document.getElementById('voterTokenInput').value = 'taruna lain';
     setClass(dom, 'X', 'RPL', 'A');
-    document.getElementById('voterNitInput').value = '123456';
+    document.getElementById('voterNitInput').value = '1234567';
     document.getElementById('voterLoginForm').dispatchEvent(
         new dom.window.Event('submit', { bubbles: true, cancelable: true })
     );
@@ -507,11 +507,11 @@ test('parser impor DPT mendukung header, titik koma, dan tab', async (t) => {
     const dom = createApp(state);
     t.after(() => cleanupApp(dom));
 
-    const rows = dom.window.parseVoterData('NIT;NAMA;KELAS\n123460;Taruna Gita;XI RPL A\n');
-    assert.deepEqual(JSON.parse(JSON.stringify(rows)), [{ line: 2, name: 'TARUNA GITA', className: 'XI RPL A', nit: '123460' }]);
+    const rows = dom.window.parseVoterData('NIT;NAMA;KELAS\n1234571;Taruna Gita;XI RPL A\n');
+    assert.deepEqual(JSON.parse(JSON.stringify(rows)), [{ line: 2, name: 'TARUNA GITA', className: 'XI RPL A', nit: '1234571' }]);
 
-    const tabbed = dom.window.parseVoterData('TARUNA HADI\tXI RPL A\t123461');
-    assert.deepEqual(JSON.parse(JSON.stringify(tabbed)), [{ line: 1, name: 'TARUNA HADI', className: 'XI RPL A', nit: '123461' }]);
+    const tabbed = dom.window.parseVoterData('TARUNA HADI\tXI RPL A\t1234572');
+    assert.deepEqual(JSON.parse(JSON.stringify(tabbed)), [{ line: 1, name: 'TARUNA HADI', className: 'XI RPL A', nit: '1234572' }]);
 });
 
 test('pendaftaran mandiri yang ditutup menolak NIT baru', async (t) => {
@@ -525,7 +525,7 @@ test('pendaftaran mandiri yang ditutup menolak NIT baru', async (t) => {
 
     document.getElementById('voterTokenInput').value = 'taruna fajar';
     setClass(dom, 'XI', 'RPL', 'A');
-    document.getElementById('voterNitInput').value = '123459';
+    document.getElementById('voterNitInput').value = '1234570';
     document.getElementById('voterLoginForm').dispatchEvent(
         new dom.window.Event('submit', { bubbles: true, cancelable: true })
     );
@@ -535,7 +535,7 @@ test('pendaftaran mandiri yang ditutup menolak NIT baru', async (t) => {
     assert.equal(document.getElementById('votingBooth').classList.contains('hidden'), true);
 });
 
-test('pilihan kelas dan NIT 6 angka tersedia di form', async (t) => {
+test('pilihan kelas dan NIT 7 angka tersedia di form', async (t) => {
     const dom = createApp(createState());
     t.after(() => cleanupApp(dom));
     const { document } = dom.window;
@@ -552,9 +552,9 @@ test('pilihan kelas dan NIT 6 angka tersedia di form', async (t) => {
     assert.equal(document.getElementById('voterClassInput').value, 'XI RPL B');
 
     const nit = document.getElementById('voterNitInput');
-    nit.value = '12a34-56789';
+    nit.value = '12a34-567890';
     nit.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
-    assert.equal(nit.value, '123456');
+    assert.equal(nit.value, '1234567');
 });
 
 test('judul dan footer menampilkan nama pemilihan komandan', async (t) => {
