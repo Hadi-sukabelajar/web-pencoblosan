@@ -694,7 +694,7 @@
     <div id="candidateDetailModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
         <div class="bg-white rounded-3xl overflow-hidden max-w-lg w-full shadow-2xl max-h-[90vh] flex flex-col">
             <div class="relative h-52 bg-slate-900 flex-shrink-0">
-                <img id="detailCandPhoto" src="" alt="Paslon" class="w-full h-full object-cover opacity-90">
+                <img id="detailCandPhoto" src="" alt="Paslon" class="w-full h-full object-contain opacity-90">
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
                 <button onclick="closeCandidateDetailModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/40 backdrop-blur-md text-white hover:bg-black/60 flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
@@ -851,7 +851,7 @@
                 <div class="space-y-2">
                     <label class="block text-xs font-bold text-slate-600 uppercase">Foto Kandidat (Upload HP/PC atau Link)</label>
                     <div class="flex items-center space-x-3">
-                        <img id="candPhotoPreview" src="" alt="Pratinjau foto kandidat" class="w-16 h-16 rounded-2xl object-cover border border-slate-200 flex-shrink-0 bg-slate-100">
+                        <img id="candPhotoPreview" src="" alt="Pratinjau foto kandidat" class="w-16 h-16 rounded-2xl object-contain border border-slate-200 flex-shrink-0 bg-slate-100">
                         <div class="flex-grow space-y-1.5">
                             <label class="cursor-pointer inline-flex items-center px-3 py-2 bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold rounded-xl border border-brand-200 transition">
                                 <i class="fa-solid fa-camera mr-1.5"></i> Pilih Foto dari Galeri
@@ -1825,7 +1825,7 @@
                 return ''
                     + '<article class="ballot-card bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:border-brand-300 flex flex-col">'
                     +   '<div class="relative h-52 bg-slate-100">'
-                    +     '<img src="' + photo + '" alt="Foto ' + escapeHtml(candidate.name) + '" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=\'' + PLACEHOLDER_PHOTO + '\'">'
+                    +     '<img src="' + photo + '" alt="Foto ' + escapeHtml(candidate.name) + '" loading="lazy" class="w-full h-full object-contain" onerror="this.onerror=null;this.src=\'' + PLACEHOLDER_PHOTO + '\'">'
                     +     '<div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/10 to-transparent"></div>'
                     +     '<span class="absolute top-4 left-4 bg-white/95 text-slate-900 text-xs font-black px-3 py-1.5 rounded-xl shadow">NOMOR ' + padNumber(candidate.number) + '</span>'
                     +     '<h3 class="absolute bottom-4 left-4 right-4 text-white font-extrabold text-lg leading-snug drop-shadow-lg">' + escapeHtml(candidate.name) + '</h3>'
@@ -2083,7 +2083,7 @@
                 return ''
                     + '<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">'
                     +   '<div class="h-32 bg-slate-100 relative">'
-                    +     '<img src="' + escapeHtml(candidate.photo || PLACEHOLDER_PHOTO) + '" alt="Foto ' + escapeHtml(candidate.name) + '" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=\'' + PLACEHOLDER_PHOTO + '\'">'
+                    +     '<img src="' + escapeHtml(candidate.photo || PLACEHOLDER_PHOTO) + '" alt="Foto ' + escapeHtml(candidate.name) + '" loading="lazy" class="w-full h-full object-contain" onerror="this.onerror=null;this.src=\'' + PLACEHOLDER_PHOTO + '\'">'
                     +     '<span class="absolute top-2 left-2 bg-slate-950/85 text-white text-[11px] font-black px-2 py-1 rounded-lg">#' + padNumber(candidate.number) + '</span>'
                     +     '<span class="absolute bottom-2 right-2 bg-white/95 text-slate-800 text-[11px] font-bold px-2 py-1 rounded-lg"><i class="fa-solid fa-check-to-slot mr-1 text-emerald-600"></i>' + votes + ' suara</span>'
                     +   '</div>'
