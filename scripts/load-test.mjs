@@ -105,6 +105,9 @@ async function setup() {
                 p_number: number,
                 p_name: `Kandidat Load Test ${number}`,
                 p_photo_url: '',
+                p_class_name: '',
+                p_birth_place_date: '',
+                p_hobby: '',
                 p_vision: 'Load test',
                 p_missions: ['Load test']
             });

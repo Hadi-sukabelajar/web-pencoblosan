@@ -28,10 +28,18 @@ create table if not exists public.candidates (
     number integer not null unique check (number > 0),
     name text not null check (length(btrim(name)) > 0),
     photo_url text,
+    class_name text not null default '',
+    birth_place_date text not null default '',
+    hobby text not null default '',
     vision text not null default '',
     created_at timestamptz not null default now(),
     updated_at timestamptz not null default now()
 );
+
+alter table public.candidates
+    add column if not exists class_name text not null default '',
+    add column if not exists birth_place_date text not null default '',
+    add column if not exists hobby text not null default '';
 
 create table if not exists public.candidate_missions (
     id bigserial primary key,
@@ -187,11 +195,17 @@ begin
 end;
 $$;
 
+drop function if exists public.save_candidate(uuid, integer, text, text, text, text[]);
+drop function if exists public.save_candidate(uuid, integer, text, text, text, text, text, text, text[]);
+
 create or replace function public.save_candidate(
     p_id uuid,
     p_number integer,
     p_name text,
     p_photo_url text,
+    p_class_name text,
+    p_birth_place_date text,
+    p_hobby text,
     p_vision text,
     p_missions text[]
 )
@@ -217,11 +231,16 @@ begin
     end if;
 
     if p_id is null then
-        insert into public.candidates (number, name, photo_url, vision)
+        insert into public.candidates (
+            number, name, photo_url, class_name, birth_place_date, hobby, vision
+        )
         values (
             p_number,
             btrim(p_name),
             nullif(btrim(coalesce(p_photo_url, '')), ''),
+            btrim(coalesce(p_class_name, '')),
+            btrim(coalesce(p_birth_place_date, '')),
+            btrim(coalesce(p_hobby, '')),
             coalesce(p_vision, '')
         )
         returning id into v_id;
@@ -230,6 +249,9 @@ begin
         set number = p_number,
             name = btrim(p_name),
             photo_url = nullif(btrim(coalesce(p_photo_url, '')), ''),
+            class_name = btrim(coalesce(p_class_name, '')),
+            birth_place_date = btrim(coalesce(p_birth_place_date, '')),
+            hobby = btrim(coalesce(p_hobby, '')),
             vision = coalesce(p_vision, ''),
             updated_at = now()
         where id = p_id
@@ -525,7 +547,7 @@ alter table public.admin_login_attempts enable row level security;
 
 revoke all on function public.cast_vote(uuid, uuid) from public;
 revoke all on function public.reset_votes() from public;
-revoke all on function public.save_candidate(uuid, integer, text, text, text, text[]) from public;
+revoke all on function public.save_candidate(uuid, integer, text, text, text, text, text, text, text[]) from public;
 revoke all on function public.delete_candidate(uuid) from public;
 revoke all on function public.resolve_voter(text, text, text) from public;
 revoke all on function public.import_voters(jsonb) from public;
@@ -556,7 +578,7 @@ begin
 
         execute 'grant execute on function public.cast_vote(uuid, uuid) to service_role';
         execute 'grant execute on function public.reset_votes() to service_role';
-        execute 'grant execute on function public.save_candidate(uuid, integer, text, text, text, text[]) to service_role';
+        execute 'grant execute on function public.save_candidate(uuid, integer, text, text, text, text, text, text, text[]) to service_role';
         execute 'grant execute on function public.delete_candidate(uuid) to service_role';
         execute 'grant execute on function public.resolve_voter(text, text, text) to service_role';
         execute 'grant execute on function public.import_voters(jsonb) to service_role';
