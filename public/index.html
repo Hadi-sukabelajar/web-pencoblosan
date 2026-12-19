@@ -202,9 +202,6 @@
             .voter-summary {
                 min-width: 14rem;
             }
-            #candidatesGrid article .h-52 {
-                height: 12rem;
-            }
             #candidatesGrid article .grid-cols-2 {
                 grid-template-columns: 1fr;
             }
@@ -693,7 +690,7 @@
     <!-- Modal Candidate Detail Visi & Misi -->
     <div id="candidateDetailModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
         <div class="bg-white rounded-3xl overflow-hidden max-w-lg w-full shadow-2xl max-h-[90vh] flex flex-col">
-            <div class="relative h-52 bg-slate-900 flex-shrink-0">
+            <div class="relative aspect-[3/4] bg-slate-900 flex-shrink-0">
                 <img id="detailCandPhoto" src="" alt="Paslon" class="w-full h-full object-contain opacity-90">
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
                 <button onclick="closeCandidateDetailModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/40 backdrop-blur-md text-white hover:bg-black/60 flex items-center justify-center">
@@ -1824,7 +1821,7 @@
                 const photo = escapeHtml(candidate.photo || PLACEHOLDER_PHOTO);
                 return ''
                     + '<article class="ballot-card bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:border-brand-300 flex flex-col">'
-                    +   '<div class="relative h-52 bg-slate-100">'
+                    +   '<div class="relative aspect-[3/4] bg-slate-100">'
                     +     '<img src="' + photo + '" alt="Foto ' + escapeHtml(candidate.name) + '" loading="lazy" class="w-full h-full object-contain" onerror="this.onerror=null;this.src=\'' + PLACEHOLDER_PHOTO + '\'">'
                     +     '<div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/10 to-transparent"></div>'
                     +     '<span class="absolute top-4 left-4 bg-white/95 text-slate-900 text-xs font-black px-3 py-1.5 rounded-xl shadow">NOMOR ' + padNumber(candidate.number) + '</span>'
@@ -2082,7 +2079,7 @@
                 const votes = Number(candidate.votes) || 0;
                 return ''
                     + '<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">'
-                    +   '<div class="h-32 bg-slate-100 relative">'
+                    +   '<div class="aspect-[3/4] bg-slate-100 relative">'
                     +     '<img src="' + escapeHtml(candidate.photo || PLACEHOLDER_PHOTO) + '" alt="Foto ' + escapeHtml(candidate.name) + '" loading="lazy" class="w-full h-full object-contain" onerror="this.onerror=null;this.src=\'' + PLACEHOLDER_PHOTO + '\'">'
                     +     '<span class="absolute top-2 left-2 bg-slate-950/85 text-white text-[11px] font-black px-2 py-1 rounded-lg">#' + padNumber(candidate.number) + '</span>'
                     +     '<span class="absolute bottom-2 right-2 bg-white/95 text-slate-800 text-[11px] font-bold px-2 py-1 rounded-lg"><i class="fa-solid fa-check-to-slot mr-1 text-emerald-600"></i>' + votes + ' suara</span>'
