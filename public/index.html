@@ -982,6 +982,7 @@
 
         let currentRole = 'voter';
         let activeVoter = null;
+        let voterLoginInFlight = false;
         let selectedCandidateId = null;
         let votesChartInstance = null;
         let pendingConfirmCallback = null;
@@ -1248,7 +1249,8 @@
             }
 
             const successHidden = document.getElementById('voteSuccessCard').classList.contains('hidden');
-            if (!activeVoter && successHidden) {
+            const boothHidden = document.getElementById('votingBooth').classList.contains('hidden');
+            if (!activeVoter && !voterLoginInFlight && successHidden && boothHidden) {
                 if (appSettings.isVotingOpen) {
                     document.getElementById('tpsClosedBanner').classList.add('hidden');
                     document.getElementById('voterLoginCard').classList.remove('hidden');
@@ -1399,6 +1401,7 @@
         // ==================== SESI & MODE ====================
         function showBooth() {
             if (!activeVoter) return;
+            voterLoginInFlight = false;
             document.getElementById('voterLoginCard').classList.add('hidden');
             document.getElementById('tpsClosedBanner').classList.add('hidden');
             document.getElementById('voteSuccessCard').classList.add('hidden');
@@ -1525,6 +1528,7 @@
             }
 
             const button = event.target.querySelector('button[type="submit"]');
+            voterLoginInFlight = true;
             setBusy(button, true, 'Memeriksa DPT...');
 
             try {
@@ -1537,8 +1541,8 @@
                 nameInput.value = '';
                 classInput.value = '';
                 nitInput.value = '';
-                await refreshStatus(true);
                 showBooth();
+                await refreshStatus(true);
                 playFeedbackSound('click');
                 showToast(
                     payload.isNew
@@ -1553,6 +1557,7 @@
                 if (error.code === 'INVALID_NIT' || error.code === 'IDENTITY_MISMATCH') nitInput.select();
                 else nameInput.select();
             } finally {
+                voterLoginInFlight = false;
                 setBusy(button, false);
             }
         }

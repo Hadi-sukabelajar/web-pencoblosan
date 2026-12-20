@@ -365,6 +365,43 @@ test('pemilih dapat login, memilih kandidat, dan menerima bukti suara', async (t
     assert.equal(state.voters[0].votedAt, '2026-11-23T04:05:06.000Z');
 });
 
+test('polling status tidak mengembalikan form login saat login sedang diproses', async (t) => {
+    const state = createState();
+    const dom = createApp(state);
+    t.after(() => cleanupApp(dom));
+    const { document, Event } = dom.window;
+
+    await waitFor(() => document.querySelectorAll('#candidatesGrid article').length === 2, 'kandidat tampil');
+
+    const asli = dom.window.fetch;
+    let selesaikanLogin;
+    dom.window.fetch = async (input, init = {}) => {
+        const url = new URL(String(input), 'http://localhost');
+        if (url.pathname === '/api/auth/voter/login') {
+            return new Promise(resolve => { selesaikanLogin = () => resolve(asli(input, init)); });
+        }
+        return asli(input, init);
+    };
+
+    document.getElementById('voterTokenInput').value = 'taruna budi santoso';
+    setClass(dom, 'X', 'RPL', 'A');
+    document.getElementById('voterNitInput').value = '1234567';
+    document.getElementById('voterLoginForm').dispatchEvent(
+        new Event('submit', { bubbles: true, cancelable: true })
+    );
+
+    await waitFor(() => typeof selesaikanLogin === 'function', 'request login dikirim');
+    await dom.window.refreshStatus(true);
+
+    assert.equal(dom.window.eval('voterLoginInFlight'), true, 'flag login aktif');
+
+    selesaikanLogin();
+    await waitFor(() => !document.getElementById('votingBooth').classList.contains('hidden'), 'bilik suara terbuka');
+    await dom.window.refreshStatus(true);
+    assert.equal(document.getElementById('votingBooth').classList.contains('hidden'), false, 'polling berikutnya tidak menutup bilik');
+    assert.equal(document.getElementById('voterLoginCard').classList.contains('hidden'), true, 'form tidak muncul lagi');
+});
+
 test('sesi pemilih yang sudah mencoblos dipulihkan saat halaman dimuat ulang', async (t) => {
     const state = createState();
     state.voters[0].votedAt = '2026-11-23T04:05:06.000Z';
