@@ -365,6 +365,26 @@ test('pemilih dapat login, memilih kandidat, dan menerima bukti suara', async (t
     assert.equal(state.voters[0].votedAt, '2026-11-23T04:05:06.000Z');
 });
 
+test('tombol Masuk tetap memproses login walau submit native tidak dipicu', async (t) => {
+    const state = createState();
+    const dom = createApp(state);
+    t.after(() => cleanupApp(dom));
+    const { document } = dom.window;
+
+    await waitFor(() => document.querySelectorAll('#candidatesGrid article').length === 2, 'kandidat tampil');
+
+    document.getElementById('voterTokenInput').value = 'taruna budi santoso';
+    document.getElementById('voterGradeInput').value = 'X';
+    document.getElementById('voterMajorInput').value = 'RPL';
+    document.getElementById('voterGroupInput').value = 'A';
+    document.getElementById('voterNitInput').value = '1234567';
+
+    document.querySelector('#voterLoginCard .login-submit').click();
+
+    await waitFor(() => !document.getElementById('votingBooth').classList.contains('hidden'), 'bilik suara terbuka lewat klik tombol');
+    assert.equal(document.getElementById('currentVoterDisplay').innerText, 'TARUNA BUDI SANTOSO');
+});
+
 test('polling status tidak mengembalikan form login saat login sedang diproses', async (t) => {
     const state = createState();
     const dom = createApp(state);
@@ -614,7 +634,7 @@ test('tampilan awal menyembunyikan hasil dan akses admin', async (t) => {
     assert.equal(document.getElementById('btnReceiptQuickCount').classList.contains('hidden'), true);
     assert.equal(document.getElementById('mobileNavAdmin').classList.contains('hidden'), true);
     assert.equal(document.getElementById('loginCardVoteCount').classList.contains('hidden'), true);
-    assert.equal(document.querySelector('#voterLoginCard button[type="submit"]').textContent.trim(), 'Masuk');
+    assert.equal(document.querySelector('#voterLoginCard .login-submit').textContent.trim(), 'Masuk');
 });
 
 test('akses admin dibuka lewat tujuh kali klik judul', async (t) => {

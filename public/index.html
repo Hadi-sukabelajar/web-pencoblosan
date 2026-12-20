@@ -336,7 +336,7 @@
 
                         <p id="selfRegistrationHint" class="hidden"></p>
 
-                        <button type="submit" class="login-submit w-full bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white font-bold py-4 rounded-2xl shadow-lg shadow-brand-600/20 transition duration-150 flex items-center justify-center text-base">
+                        <button type="button" onclick="submitVoterLogin(event)" class="login-submit w-full bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white font-bold py-4 rounded-2xl shadow-lg shadow-brand-600/20 transition duration-150 flex items-center justify-center text-base">
                             <span>Masuk</span>
                             <i class="fa-solid fa-arrow-right ml-2.5"></i>
                         </button>
@@ -1497,8 +1497,22 @@
         }
 
         // ==================== LOGIN PEMILIH ====================
+        function submitVoterLogin(event) {
+            event.preventDefault();
+            const form = document.getElementById('voterLoginForm');
+            syncVoterClass();
+            if (form.checkValidity()) {
+                handleVoterLogin({ preventDefault() {}, target: form });
+                return;
+            }
+            const firstInvalid = form.querySelector(':invalid');
+            showToast('Lengkapi nama, tingkat, jurusan, kelas, dan NIT terlebih dahulu.', 'error');
+            if (firstInvalid) firstInvalid.focus();
+        }
+
         async function handleVoterLogin(event) {
             event.preventDefault();
+            syncVoterClass();
             if (!appSettings.isVotingOpen) {
                 showToast('Bilik suara sedang ditutup oleh Panitia.', 'error');
                 return;
