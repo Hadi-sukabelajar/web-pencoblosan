@@ -34,7 +34,7 @@ test('buildPdf menyisipkan logo sekolah sebagai XObject JPEG', async () => {
     assert.match(pdf, /\/Im1 Do/);
 });
 
-test('buildPdf memuat angka dan nama paslon', async () => {
+test('buildPdf memuat angka dan nama calon', async () => {
     const pdf = (await buildPdf({ stats, results, generatedAt: '21 Des 2026 10.00.00' })).toString('latin1');
 
     assert.match(pdf, /MAULANA AKBAR AS/);

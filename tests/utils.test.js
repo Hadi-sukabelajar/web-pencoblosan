@@ -66,13 +66,13 @@ test('csvCell mencegah formula injection', () => {
 test('buildCsv memuat ringkasan hasil', () => {
     const csv = buildCsv({
         stats: { totalVoters: 5, totalVotes: 3, turnout: 60 },
-        results: [{ number: 1, name: 'Paslon A', votes: 3, pct: 100 }],
+        results: [{ number: 1, name: 'Calon A', votes: 3, pct: 100 }],
         generatedAt: '23 Nov 2026 10.00'
     });
 
     assert.match(csv, /E-VOTE TARUNA/);
     assert.match(csv, /Pemilih Terdaftar/);
-    assert.match(csv, /Paslon A/);
+    assert.match(csv, /Calon A/);
 });
 
 test('mapDbError menerjemahkan error PostgreSQL menjadi kode API', () => {

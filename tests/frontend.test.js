@@ -32,7 +32,7 @@ function createState() {
             {
                 id: '11111111-1111-4111-8111-111111111111',
                 number: 1,
-                name: 'Paslon Satu',
+                name: 'Calon Satu',
                 photo: '',
                 vision: 'Visi satu',
                 mission: ['Misi satu'],
@@ -41,7 +41,7 @@ function createState() {
             {
                 id: '22222222-2222-4222-8222-222222222222',
                 number: 2,
-                name: 'Paslon Dua',
+                name: 'Calon Dua',
                 photo: '',
                 vision: 'Visi dua',
                 mission: ['Misi dua'],
@@ -528,7 +528,7 @@ test('administrator dapat login dan menutup TPS', async (t) => {
     assert.equal(document.getElementById('btnToggleVotingText').innerText, 'TPS: TUTUP');
 });
 
-test('administrator dapat menambah paslon, mengimpor DPT, dan menyembunyikan hasil', async (t) => {
+test('administrator dapat menambah calon, mengimpor DPT, dan menyembunyikan hasil', async (t) => {
     const state = createState();
     const dom = createApp(state);
     t.after(() => cleanupApp(dom));
@@ -538,15 +538,15 @@ test('administrator dapat menambah paslon, mengimpor DPT, dan menyembunyikan has
     await loginAdmin(dom);
 
     dom.window.openCandidateModal();
-    document.getElementById('candNameInput').value = 'Paslon Tiga';
+    document.getElementById('candNameInput').value = 'Calon Tiga';
     document.getElementById('candVisionInput').value = 'Visi tiga';
     document.getElementById('candMissionInput').value = 'Misi tiga A\nMisi tiga B';
     document.querySelector('#candidateModal form').dispatchEvent(
         new dom.window.Event('submit', { bubbles: true, cancelable: true })
     );
 
-    await waitFor(() => state.candidates.length === 3, 'paslon baru tersimpan');
-    await waitFor(() => document.querySelectorAll('#candidatesGrid article').length === 3, 'kartu paslon baru tampil');
+    await waitFor(() => state.candidates.length === 3, 'calon baru tersimpan');
+    await waitFor(() => document.querySelectorAll('#candidatesGrid article').length === 3, 'kartu calon baru tampil');
     assert.equal(document.getElementById('candidateModal').classList.contains('hidden'), true);
 
     dom.window.openImportVotersModal();

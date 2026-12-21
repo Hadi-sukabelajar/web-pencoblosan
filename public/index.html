@@ -580,7 +580,7 @@
                     <h3 class="font-extrabold text-slate-900 text-lg">Manajemen Data Pemilu</h3>
                     <div class="flex space-x-2 bg-slate-200/70 p-1 rounded-2xl">
                         <button onclick="switchAdminTab('candidates')" id="tabBtnCandidates" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-white shadow text-brand-600 transition">
-                            <i class="fa-solid fa-users mr-1.5"></i> Daftar Paslon
+                            <i class="fa-solid fa-users mr-1.5"></i> Daftar Calon
                         </button>
                         <button onclick="switchAdminTab('voters')" id="tabBtnVoters" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-xl text-slate-600 hover:text-slate-900 transition">
                             <i class="fa-solid fa-user-graduate mr-1.5"></i> Data Taruna (DPT)
@@ -594,7 +594,7 @@
                         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                             <p class="text-xs sm:text-sm text-slate-500">Tambah, edit foto, atau perbarui visi misi pasangan calon.</p>
                             <button onclick="openCandidateModal()" class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl transition font-bold shadow-md shadow-brand-600/20">
-                                <i class="fa-solid fa-plus mr-1.5"></i> Tambah Paslon Baru
+                                <i class="fa-solid fa-plus mr-1.5"></i> Tambah Calon Baru
                             </button>
                         </div>
 
@@ -707,7 +707,7 @@
     <div id="candidateDetailModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
         <div class="bg-white rounded-3xl overflow-hidden max-w-lg w-full shadow-2xl max-h-[90vh] flex flex-col">
             <div class="relative aspect-[3/4] bg-slate-900 flex-shrink-0">
-                <img id="detailCandPhoto" src="" alt="Paslon" class="w-full h-full object-contain opacity-90">
+                <img id="detailCandPhoto" src="" alt="Calon" class="w-full h-full object-contain opacity-90">
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
                 <button onclick="closeCandidateDetailModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/40 backdrop-blur-md text-white hover:bg-black/60 flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
@@ -828,7 +828,7 @@
                 </div>
                 <div class="overflow-hidden">
                     <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">Pilihan Anda</span>
-                    <h4 id="confirmCandidateName" class="font-extrabold text-slate-900 text-base truncate">Nama Paslon</h4>
+                    <h4 id="confirmCandidateName" class="font-extrabold text-slate-900 text-base truncate">Nama Calon</h4>
                     <p id="confirmCandidateVision" class="text-xs text-slate-500 line-clamp-1">Visi Misi Singkat</p>
                 </div>
             </div>
@@ -857,7 +857,7 @@
     <div id="candidateModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
         <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-5 custom-scrollbar max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-                <h3 id="candidateModalTitle" class="text-xl font-extrabold text-slate-900">Tambah Paslon Baru</h3>
+                <h3 id="candidateModalTitle" class="text-xl font-extrabold text-slate-900">Tambah Calon Baru</h3>
                 <button onclick="closeCandidateModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
@@ -870,7 +870,7 @@
                         <input type="number" id="candNumInput" required min="1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-500 text-sm font-bold">
                     </div>
                     <div class="col-span-2">
-                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Nama Paslon</label>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Nama Calon</label>
                         <input type="text" id="candNameInput" required placeholder="Nama Ketua & Wakil" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-500 text-sm">
                     </div>
                 </div>
@@ -918,7 +918,7 @@
 
                 <div class="flex space-x-3 pt-2">
                     <button type="button" onclick="closeCandidateModal()" class="w-1/2 bg-slate-100 hover:bg-slate-200 text-slate-700 py-3 rounded-xl text-sm font-bold">Batal</button>
-                    <button type="submit" class="w-1/2 bg-brand-600 hover:bg-brand-700 text-white py-3 rounded-xl text-sm font-bold shadow-lg shadow-brand-600/20">Simpan Paslon</button>
+                    <button type="submit" class="w-1/2 bg-brand-600 hover:bg-brand-700 text-white py-3 rounded-xl text-sm font-bold shadow-lg shadow-brand-600/20">Simpan Calon</button>
                 </div>
             </form>
         </div>
@@ -2077,7 +2077,7 @@
             if (!canvas) return;
 
             const sorted = results.slice().sort((a, b) => a.number - b.number);
-            const labels = sorted.map(result => 'Paslon ' + padNumber(result.number));
+            const labels = sorted.map(result => 'Calon ' + padNumber(result.number));
             const data = sorted.map(result => Number(result.votes) || 0);
             const colors = ['#2563eb', '#6366f1', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#ec4899'];
 
@@ -2146,7 +2146,7 @@
                     +   '<div class="flex items-center justify-between gap-2 text-xs">'
                     +     '<span class="flex items-center gap-2 min-w-0">'
                     +       '<span class="w-6 h-6 rounded-lg ' + (index === 0 ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-500') + ' font-black text-[11px] flex items-center justify-center flex-shrink-0">' + (index + 1) + '</span>'
-                    +       '<span class="font-bold text-slate-700 truncate">Paslon ' + padNumber(result.number) + ' · ' + escapeHtml(result.name) + '</span>'
+                    +       '<span class="font-bold text-slate-700 truncate">Calon ' + padNumber(result.number) + ' · ' + escapeHtml(result.name) + '</span>'
                     +     '</span>'
                     +     '<span class="font-extrabold text-slate-900 flex-shrink-0">' + result.votes + ' <span class="text-slate-400 font-semibold">(' + Number(result.pct).toFixed(1) + '%)</span></span>'
                     +   '</div>'
@@ -2165,7 +2165,7 @@
             if (!sorted.length) {
                 container.innerHTML = ''
                     + '<div class="col-span-full bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-8 text-center">'
-                    + '<p class="text-sm text-slate-500"><i class="fa-solid fa-plus-circle mr-2 text-brand-500"></i>Belum ada paslon. Klik "Tambah Paslon Baru".</p>'
+                    + '<p class="text-sm text-slate-500"><i class="fa-solid fa-plus-circle mr-2 text-brand-500"></i>Belum ada calon. Klik "Tambah Calon Baru".</p>'
                     + '</div>';
                 return;
             }
@@ -2207,7 +2207,7 @@
             const candidate = candidateId ? candidates.find(item => item.id === candidateId) : null;
             const photo = candidate ? (candidate.photo || '') : '';
 
-            document.getElementById('candidateModalTitle').innerText = candidate ? 'Edit Paslon' : 'Tambah Paslon Baru';
+            document.getElementById('candidateModalTitle').innerText = candidate ? 'Edit Calon' : 'Tambah Calon Baru';
             document.getElementById('candIdInput').value = candidate ? candidate.id : '';
             document.getElementById('candNumInput').value = candidate ? candidate.number : nextCandidateNumber();
             document.getElementById('candNameInput').value = candidate ? candidate.name : '';
@@ -2351,10 +2351,10 @@
 
                 if (id) {
                     await api('/admin/candidates/' + encodeURIComponent(id), { method: 'PUT', body: payload });
-                    showToast('Data paslon berhasil diperbarui.', 'success');
+                    showToast('Data calon berhasil diperbarui.', 'success');
                 } else {
                     await api('/admin/candidates', { method: 'POST', body: payload });
-                    showToast('Paslon baru berhasil ditambahkan.', 'success');
+                    showToast('Calon baru berhasil ditambahkan.', 'success');
                 }
 
                 closeCandidateModal();
@@ -2362,7 +2362,7 @@
                 renderVoterCandidates();
                 playFeedbackSound('success');
             } catch (error) {
-                showApiError(error, 'Gagal menyimpan paslon.');
+                showApiError(error, 'Gagal menyimpan calon.');
             } finally {
                 setBusy(button, false);
             }
@@ -2373,21 +2373,21 @@
             if (!candidate) return;
 
             if (Number(candidate.votes) > 0) {
-                showToast('Paslon ini sudah menerima ' + candidate.votes + ' suara dan tidak dapat dihapus.', 'error');
+                showToast('Calon ini sudah menerima ' + candidate.votes + ' suara dan tidak dapat dihapus.', 'error');
                 return;
             }
 
             showCustomConfirm(
-                'Hapus Paslon',
+                'Hapus Calon',
                 'Hapus "' + candidate.name + '"? Tindakan ini tidak dapat dibatalkan.',
                 async function () {
                     try {
                         await api('/admin/candidates/' + encodeURIComponent(candidateId), { method: 'DELETE' });
                         await loadAdminOverview(true);
                         renderVoterCandidates();
-                        showToast('Paslon berhasil dihapus.', 'success');
+                        showToast('Calon berhasil dihapus.', 'success');
                     } catch (error) {
-                        showApiError(error, 'Gagal menghapus paslon.');
+                        showApiError(error, 'Gagal menghapus calon.');
                     }
                 }
             );
