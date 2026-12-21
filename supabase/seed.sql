@@ -72,11 +72,13 @@ from (
         ('44444444-4444-4444-8444-444444444444'::uuid, 3, 'Membangun jiwa kepemimpinan dan tanggung jawab serta menjadi wadah aspirasi bagi seluruh warga sekolah demi kepentingan dan kemajuan bersama.')
 ) as mission(candidate_id, position, text);
 
-insert into public.voters (name, class_name, nit)
+insert into public.voters (name, class_name, nit, role)
 values
-    ('TARUNA AHMAD RISKY', 'X RPL A', '1000001'),
-    ('TARUNA BUDI SANTOSO', 'X RPL A', '1000002'),
-    ('TARUNA CITRA DEWI', 'X RPL B', '1000003'),
-    ('TARUNA DENI KURNIAWAN', 'XI RPL A', '1000004'),
-    ('TARUNA EKA PUTRA', 'XI RPL B', '1000005')
-on conflict (nit) do nothing;
+    ('TARUNA AHMAD RISKY', 'X RPL A', '1000001', 'taruna'),
+    ('TARUNA BUDI SANTOSO', 'X RPL A', '1000002', 'taruna'),
+    ('TARUNA CITRA DEWI', 'X RPL B', '1000003', 'taruna'),
+    ('TARUNA DENI KURNIAWAN', 'XI RPL A', '1000004', 'taruna'),
+    ('TARUNA EKA PUTRA', 'XI RPL B', '1000005', 'taruna'),
+    ('BU SUNARTI', '', '', 'guru'),
+    ('PAK HENDRA WIBOWO', '', '', 'guru')
+on conflict do nothing;

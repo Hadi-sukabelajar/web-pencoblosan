@@ -274,9 +274,19 @@
                 <div class="glass-card rounded-3xl p-6 sm:p-8 soft-shadow border border-slate-200/80 text-center relative overflow-hidden">
                     <div class="absolute top-0 inset-x-0 h-1.5 bg-brand-600"></div>
 
-                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mb-6">Bilik Suara Digital</h2>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mb-4">Bilik Suara Digital</h2>
+
+                    <div id="voterRoleTabs" class="flex gap-2 mb-5 bg-slate-100 p-1.5 rounded-2xl">
+                        <button type="button" onclick="setVoterRole('taruna')" id="roleTabTaruna" class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-brand-700 shadow-sm border border-slate-200 transition">
+                            <i class="fa-solid fa-user-graduate mr-1.5"></i>Taruna
+                        </button>
+                        <button type="button" onclick="setVoterRole('guru')" id="roleTabGuru" class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-500 transition">
+                            <i class="fa-solid fa-chalkboard-user mr-1.5"></i>Guru
+                        </button>
+                    </div>
 
                     <form id="voterLoginForm" onsubmit="handleVoterLogin(event)" class="login-form space-y-4">
+                        <input type="hidden" id="voterRoleInput" value="taruna">
                         <div class="text-left">
                             <div class="login-fields space-y-2.5">
                                 <div class="login-name relative">
@@ -286,6 +296,7 @@
                                     <input type="text" id="voterTokenInput" required autocomplete="name" placeholder="Nama Lengkap Taruna"
                                         class="field-control w-full pl-11 pr-4 py-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 font-bold text-sm sm:text-base text-slate-800 uppercase transition">
                                 </div>
+                                <div id="voterTarunaFields" class="space-y-2.5">
                                 <div class="login-identifiers grid grid-cols-3 gap-2">
                                     <select id="voterGradeInput" required onchange="syncVoterClass()"
                                         class="field-control w-full px-3 py-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 font-bold text-sm text-slate-800 transition">
@@ -330,6 +341,7 @@
                                     </span>
                                     <input type="text" id="voterNitInput" required inputmode="numeric" autocomplete="off" maxlength="7" placeholder="NIT (7 angka)"
                                         class="field-control w-full pl-11 pr-4 py-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 font-bold text-sm sm:text-base text-slate-800 tracking-widest transition">
+                                </div>
                                 </div>
                             </div>
                         </div>
@@ -395,11 +407,11 @@
                         <span class="text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">TERVERIFIKASI</span>
                     </div>
                     <div class="flex justify-between items-center border-b border-slate-200 pb-2.5">
-                        <span class="text-slate-400">NAMA TARUNA</span>
+                        <span class="text-slate-400">NAMA PEMILIH</span>
                         <span id="receiptVoterId" class="font-bold text-slate-800 uppercase text-right">---</span>
                     </div>
                     <div class="flex justify-between items-center border-b border-slate-200 pb-2.5">
-                        <span class="text-slate-400">KELAS / NIT</span>
+                        <span id="receiptVoterMetaLabel" class="text-slate-400">KELAS / NIT</span>
                         <span id="receiptVoterMeta" class="font-bold text-slate-800 uppercase text-right">---</span>
                     </div>
                     <div class="flex justify-between items-center border-b border-slate-200 pb-2.5">
@@ -1182,6 +1194,27 @@
             document.getElementById('voterClassInput').value = grade && major && group ? `${grade} ${major} ${group}` : '';
         }
 
+        function setVoterRole(role) {
+            const isGuru = role === 'guru';
+            document.getElementById('voterRoleInput').value = isGuru ? 'guru' : 'taruna';
+            document.getElementById('voterTarunaFields').classList.toggle('hidden', isGuru);
+            ['voterGradeInput', 'voterMajorInput', 'voterGroupInput', 'voterNitInput']
+                .forEach(id => { document.getElementById(id).required = !isGuru; });
+            const nameInput = document.getElementById('voterTokenInput');
+            nameInput.placeholder = isGuru ? 'Nama Lengkap Guru' : 'Nama Lengkap Taruna';
+            document.getElementById('roleTabGuru').className = isGuru
+                ? 'flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-brand-700 shadow-sm border border-slate-200 transition'
+                : 'flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-500 transition';
+            document.getElementById('roleTabTaruna').className = isGuru
+                ? 'flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-500 transition'
+                : 'flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-brand-700 shadow-sm border border-slate-200 transition';
+        }
+
+        function voterMetaText(voter) {
+            if (voter.voterRole === 'guru' || voter.role === 'guru') return 'Guru';
+            return [voter.className, voter.nit].filter(Boolean).join(' · ') || '---';
+        }
+
         function formatDateTime(value) {
             const date = new Date(value);
             if (Number.isNaN(date.getTime())) return '—';
@@ -1408,9 +1441,7 @@
             document.getElementById('votingBooth').classList.remove('hidden');
             document.getElementById('currentVoterDisplay').innerText = activeVoter.name;
             const voterMeta = document.getElementById('currentVoterMeta');
-            if (voterMeta) {
-                voterMeta.innerText = [activeVoter.className, activeVoter.nit].filter(Boolean).join(' · ') || '---';
-            }
+            if (voterMeta) voterMeta.innerText = voterMetaText(activeVoter);
             renderVoterCandidates();
             applySettingsUI();
         }
@@ -1421,8 +1452,9 @@
             document.getElementById('votingBooth').classList.add('hidden');
             document.getElementById('voteSuccessCard').classList.remove('hidden');
             document.getElementById('receiptVoterId').innerText = voter.name || '---';
-            document.getElementById('receiptVoterMeta').innerText =
-                [voter.className, voter.nit].filter(Boolean).join(' / ') || '---';
+            const isGuru = voter.voterRole === 'guru' || voter.role === 'guru';
+            document.getElementById('receiptVoterMetaLabel').innerText = isGuru ? 'ROLE' : 'KELAS / NIT';
+            document.getElementById('receiptVoterMeta').innerText = isGuru ? 'GURU' : voterMetaText(voter);
             document.getElementById('receiptTimestamp').innerText = voter.votedAt ? formatDateTime(voter.votedAt) : '---';
             document.getElementById('receiptHash').innerText = voter.voteId || 'TERCATAT DI SERVER';
             applySettingsUI();
@@ -1439,6 +1471,7 @@
             });
             syncVoterClass();
             document.getElementById('voterNitInput').value = '';
+            setVoterRole('taruna');
             document.getElementById('currentVoterMeta').innerText = '---';
             document.getElementById('receiptVoterId').innerText = '---';
             document.getElementById('receiptVoterMeta').innerText = '---';
@@ -1506,7 +1539,9 @@
                 return;
             }
             const firstInvalid = form.querySelector(':invalid');
-            showToast('Lengkapi nama, tingkat, jurusan, kelas, dan NIT terlebih dahulu.', 'error');
+            showToast(document.getElementById('voterRoleInput').value === 'guru'
+                ? 'Lengkapi nama lengkap Guru terlebih dahulu.'
+                : 'Lengkapi nama, tingkat, jurusan, kelas, dan NIT terlebih dahulu.', 'error');
             if (firstInvalid) firstInvalid.focus();
         }
 
@@ -1522,20 +1557,23 @@
             const classInput = document.getElementById('voterClassInput');
             const nitInput = document.getElementById('voterNitInput');
             const name = normalizeName(nameInput.value);
-            const className = normalizeClass(classInput.value);
-            const nit = normalizeNit(nitInput.value);
+            const role = document.getElementById('voterRoleInput').value;
+            const className = role === 'guru' ? '' : normalizeClass(classInput.value);
+            const nit = role === 'guru' ? '' : normalizeNit(nitInput.value);
 
             if (!name) {
-                showToast('Masukkan nama lengkap Taruna terlebih dahulu.', 'error');
+                showToast(role === 'guru'
+                    ? 'Masukkan nama lengkap Guru terlebih dahulu.'
+                    : 'Masukkan nama lengkap Taruna terlebih dahulu.', 'error');
                 nameInput.focus();
                 return;
             }
-            if (!className) {
+            if (role === 'taruna' && !className) {
                 showToast('Masukkan kelas Taruna terlebih dahulu.', 'error');
                 classInput.focus();
                 return;
             }
-            if (!NIT_PATTERN.test(nit)) {
+            if (role === 'taruna' && !NIT_PATTERN.test(nit)) {
                 showToast('NIT harus tepat 7 angka.', 'error');
                 nitInput.focus();
                 return;
@@ -1546,10 +1584,9 @@
             setBusy(button, true, 'Memeriksa DPT...');
 
             try {
-                const payload = await api('/auth/voter/login', {
-                    method: 'POST',
-                    body: { name, className, nit }
-                });
+                const payload = role === 'guru'
+                    ? await api('/auth/teacher/login', { method: 'POST', body: { name } })
+                    : await api('/auth/voter/login', { method: 'POST', body: { name, className, nit } });
 
                 activeVoter = payload.voter;
                 nameInput.value = '';
@@ -1560,7 +1597,7 @@
                 playFeedbackSound('click');
                 showToast(
                     payload.isNew
-                        ? 'NIT baru terdaftar otomatis. Selamat datang, ' + activeVoter.name + '.'
+                        ? (role === 'guru' ? 'Data guru baru terdaftar. ' : 'NIT baru terdaftar otomatis. ') + 'Selamat datang, ' + activeVoter.name + '.'
                         : 'Selamat datang, ' + activeVoter.name + '. Silakan pilih kandidat.',
                     'success'
                 );
@@ -1568,7 +1605,7 @@
             } catch (error) {
                 playFeedbackSound('error');
                 showApiError(error, 'Gagal masuk ke bilik suara.');
-                if (error.code === 'INVALID_NIT' || error.code === 'IDENTITY_MISMATCH') nitInput.select();
+                if (role === 'taruna' && (error.code === 'INVALID_NIT' || error.code === 'IDENTITY_MISMATCH')) nitInput.select();
                 else nameInput.select();
             } finally {
                 voterLoginInFlight = false;
@@ -2362,7 +2399,7 @@
 
             const rows = [];
             voters.forEach((voter, index) => {
-                const haystack = [voter.name, voter.className, voter.nit]
+                const haystack = [voter.name, voter.className, voter.nit, voter.role]
                     .filter(Boolean)
                     .join(' ')
                     .toLowerCase();
@@ -2383,7 +2420,7 @@
                 return ''
                     + '<tr class="hover:bg-slate-50/80">'
                     +   '<td class="px-4 py-3.5 font-mono text-xs text-slate-400">' + padNumber(row.index + 1) + '</td>'
-                    +   '<td class="px-4 py-3.5 font-bold text-slate-800">' + escapeHtml(voter.name) + '</td>'
+                    +   '<td class="px-4 py-3.5 font-bold text-slate-800">' + escapeHtml(voter.name) + ' <span class="ml-1 text-[10px] font-bold ' + (voter.role === 'guru' ? 'text-indigo-600' : 'text-slate-400') + '">' + (voter.role === 'guru' ? 'GURU' : 'TARUNA') + '</span></td>'
                     +   '<td class="px-4 py-3.5"><span class="inline-flex items-center text-[11px] font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-1 rounded-lg">' + escapeHtml(voter.className || '—') + '</span></td>'
                     +   '<td class="px-4 py-3.5 font-mono text-xs text-slate-600">' + escapeHtml(voter.nit || '—') + '</td>'
                     +   '<td class="px-4 py-3.5">' + (voter.votedAt
@@ -2440,23 +2477,25 @@
             const find = names => keys.findIndex(key => names.indexOf(key) !== -1);
 
             const nameIndex = find(['nama', 'namalengkap', 'name', 'fullname']);
+            if (nameIndex === -1) return null;
+            const roleIndex = find(['role', 'peran', 'jenis']);
             const nitIndex = find(['nit']);
-            if (nameIndex === -1 || nitIndex === -1) return null;
+            if (roleIndex === -1 && nitIndex === -1) return null;
 
             let classIndex = find(['kelas', 'class', 'kelasname', 'classname']);
             if (classIndex === -1) {
-                const used = [nameIndex, nitIndex];
+                const used = [nameIndex, nitIndex, roleIndex];
                 classIndex = keys.findIndex((_, index) => used.indexOf(index) === -1);
                 if (classIndex === -1) return null;
             }
 
-            return { name: nameIndex, className: classIndex, nit: nitIndex };
+            return { name: nameIndex, className: classIndex, nit: nitIndex, role: roleIndex };
         }
 
         function parseVoterData(text) {
             const lines = String(text || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
             const rows = [];
-            let columns = { name: 0, className: 1, nit: 2 };
+            let columns = { name: 0, className: 1, nit: 2, role: -1 };
             let headerChecked = false;
 
             lines.forEach((line, index) => {
@@ -2474,11 +2513,13 @@
                     }
                 }
 
+                const role = columns.role !== -1 && /guru/i.test(cells[columns.role] || '') ? 'guru' : 'taruna';
                 rows.push({
                     line: index + 1,
                     name: normalizeName(cells[columns.name] || ''),
-                    className: normalizeClass(cells[columns.className] || ''),
-                    nit: normalizeNit(cells[columns.nit] || '')
+                    className: role === 'guru' ? '' : normalizeClass(cells[columns.className] || ''),
+                    nit: role === 'guru' ? '' : normalizeNit(cells[columns.nit] || ''),
+                    role
                 });
             });
 
@@ -2499,7 +2540,7 @@
             }
 
             const invalid = voterImportRows.filter(row =>
-                !row.name || !row.className || !NIT_PATTERN.test(row.nit)
+                !row.name || (row.role !== 'guru' && (!row.className || !NIT_PATTERN.test(row.nit)))
             );
             const valid = voterImportRows.length - invalid.length;
 
@@ -2571,7 +2612,8 @@
                         rows: voterImportRows.map(row => ({
                             name: row.name,
                             className: row.className,
-                            nit: row.nit
+                            nit: row.nit,
+                            role: row.role || 'taruna'
                         })),
                         disableSelfRegistration: document.getElementById('importDisableSelfRegistration').checked
                     }

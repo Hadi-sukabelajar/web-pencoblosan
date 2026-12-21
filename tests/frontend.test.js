@@ -141,6 +141,32 @@ function createFetchMock(state) {
             return json({ voter: { ...voter }, isNew });
         }
 
+        if (path === '/api/auth/teacher/login' && method === 'POST') {
+            const name = String(body.name || '').trim().replace(/\s+/g, ' ').toUpperCase();
+            if (!name) return json({ error: 'VALIDATION_ERROR', message: 'Nama wajib diisi.' }, 400);
+            if (!state.settings.isVotingOpen) {
+                return json({ error: 'VOTING_CLOSED', message: 'Bilik suara sedang ditutup oleh Panitia.' }, 403);
+            }
+
+            let voter = state.voters.find(item => item.role === 'guru' && item.name === name);
+            let isNew = false;
+            if (voter) {
+                if (voter.votedAt) {
+                    return json({ error: 'ALREADY_VOTED', message: 'Guru ini sudah menggunakan hak suara.' }, 409);
+                }
+            } else {
+                if (!state.settings.allowSelfRegistration) {
+                    return json({ error: 'REGISTRATION_CLOSED', message: 'Pendaftaran mandiri sedang ditutup.' }, 403);
+                }
+                voter = { id: 'v-' + (state.voters.length + 1), name, className: '', nit: '', role: 'guru', votedAt: null };
+                state.voters.push(voter);
+                isNew = true;
+            }
+
+            state.session = { role: 'voter', voter: { ...voter } };
+            return json({ voter: { ...voter }, isNew });
+        }
+
         if (path === '/api/auth/logout' && method === 'POST') {
             state.session = { role: null };
             return json({ ok: true });
@@ -365,6 +391,29 @@ test('pemilih dapat login, memilih kandidat, dan menerima bukti suara', async (t
     assert.equal(state.voters[0].votedAt, '2026-11-23T04:05:06.000Z');
 });
 
+test('guru login memakai nama lengkap saja dan tampil sebagai Guru', async (t) => {
+    const state = createState();
+    const dom = createApp(state);
+    t.after(() => cleanupApp(dom));
+    const { document } = dom.window;
+
+    await waitFor(() => document.querySelectorAll('#candidatesGrid article').length === 2, 'kandidat tampil');
+
+    dom.window.setVoterRole('guru');
+    assert.equal(document.getElementById('voterNitInput').required, false);
+    document.getElementById('voterTokenInput').value = 'bu sunarti';
+    document.getElementById('voterLoginForm').dispatchEvent(
+        new dom.window.Event('submit', { bubbles: true, cancelable: true })
+    );
+
+    await waitFor(() => !document.getElementById('votingBooth').classList.contains('hidden'), 'bilik guru terbuka');
+    assert.equal(document.getElementById('currentVoterDisplay').innerText, 'BU SUNARTI');
+    assert.equal(document.getElementById('currentVoterMeta').innerText, 'Guru');
+    const guru = state.voters.find(item => item.role === 'guru');
+    assert.equal(guru.name, 'BU SUNARTI');
+    assert.equal(guru.nit, '');
+});
+
 test('tombol Masuk tetap memproses login walau submit native tidak dipicu', async (t) => {
     const state = createState();
     const dom = createApp(state);
@@ -565,10 +614,10 @@ test('parser impor DPT mendukung header, titik koma, dan tab', async (t) => {
     t.after(() => cleanupApp(dom));
 
     const rows = dom.window.parseVoterData('NIT;NAMA;KELAS\n1234571;Taruna Gita;XI RPL A\n');
-    assert.deepEqual(JSON.parse(JSON.stringify(rows)), [{ line: 2, name: 'TARUNA GITA', className: 'XI RPL A', nit: '1234571' }]);
+    assert.deepEqual(JSON.parse(JSON.stringify(rows)), [{ line: 2, name: 'TARUNA GITA', className: 'XI RPL A', nit: '1234571', role: 'taruna' }]);
 
     const tabbed = dom.window.parseVoterData('TARUNA HADI\tXI RPL A\t1234572');
-    assert.deepEqual(JSON.parse(JSON.stringify(tabbed)), [{ line: 1, name: 'TARUNA HADI', className: 'XI RPL A', nit: '1234572' }]);
+    assert.deepEqual(JSON.parse(JSON.stringify(tabbed)), [{ line: 1, name: 'TARUNA HADI', className: 'XI RPL A', nit: '1234572', role: 'taruna' }]);
 });
 
 test('pendaftaran mandiri yang ditutup menolak NIT baru', async (t) => {
